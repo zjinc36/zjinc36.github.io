@@ -47,28 +47,31 @@ sudo apt install -y libsecret-tools
 secret-tool store --label='<显示名称>' <属性1> <值1> <属性2> <值2> ...
 ```
 
-- `--label`：在 Seahorse（密码和密钥）图形界面里显示的名称，仅用于人类识别
+- `--label`：在 Seahorse（密码和密钥）图形界面里显示的名称，仅用于人类识别，可以使用中文
 - 属性键值对：相当于标签索引，后续用同样的键值对查找
 - 密码本身从 **stdin** 读取，不通过参数传递，避免出现在进程列表里
+- 同一组属性再执行一次 `store` 即为更新，替换为新密码，不产生重复条目
+
+新增与更新密钥的具体操作见 [附录 B：新增与更新密钥](#附录-b新增与更新密钥)。
 
 ## 实际操作
 
 ```bash
 echo -n 'aabbccdd' | secret-tool store \
-  --label='Copilot Provider API Key' \
-  service copilot-provider key api_key
+  --label='COPILOT密钥' \
+  service copilot-cli key COPILOT_PROVIDER_API_KEY
 ```
 
 注意事项：
 
 - `echo -n` 的 `-n` 必须加，否则密码末尾会多一个换行符，很多服务会因此校验失败
-- 属性名（`service`、`key`）和值（`copilot-provider`、`api_key`）都可以自定义，但**读取时必须完全一致**
+- 属性名（`service`、`key`）和值（`copilot-cli`、`COPILOT_PROVIDER_API_KEY`）都可以自定义，但**读取时必须完全一致**
 - 执行后会弹出图形对话框，要求输入解锁钥匙环的密码；首次使用时会要求设置
 
 ## 验证是否写入成功
 
 ```bash
-secret-tool lookup service copilot-provider key api_key
+secret-tool lookup service copilot-cli key COPILOT_PROVIDER_API_KEY
 ```
 
 能输出明文密钥即表示成功。
@@ -76,7 +79,7 @@ secret-tool lookup service copilot-provider key api_key
 ## 查看完整记录
 
 ```bash
-secret-tool search --all service copilot-provider
+secret-tool search --all service copilot-cli
 ```
 
 会输出条目的 label、创建时间、修改时间等元数据。
@@ -101,7 +104,7 @@ export COPILOT_PROVIDER_API_KEY="aabbccdd"
 ```bash
 # Copilot provider API key from GNOME keyring
 if command -v secret-tool >/dev/null 2>&1; then
-    _copilot_key="$(secret-tool lookup service copilot-provider key api_key 2>/dev/null)"
+    _copilot_key="$(secret-tool lookup service copilot-cli key COPILOT_PROVIDER_API_KEY 2>/dev/null)"
     [ -n "$_copilot_key" ] && export COPILOT_PROVIDER_API_KEY="$_copilot_key"
     unset _copilot_key
 fi
@@ -125,12 +128,12 @@ echo $COPILOT_PROVIDER_API_KEY
 
 # 解锁
 
-| 触发场景 | 行为 |
-| --- | --- |
-| 开机首次登录会话 | 读取时弹窗要求输入钥匙环密码，解锁后整个会话有效 |
-| 同一个会话内后续读取 | 静默返回，不再弹窗 |
-| 锁屏之后 | GNOME 通常会锁定钥匙环，下次读取需重新解锁 |
-| 另一个用户会话 | 完全隔离，无法访问 |
+| 触发场景             | 行为                                             |
+| -------------------- | ------------------------------------------------ |
+| 开机首次登录会话     | 读取时弹窗要求输入钥匙环密码，解锁后整个会话有效 |
+| 同一个会话内后续读取 | 静默返回，不再弹窗                               |
+| 锁屏之后             | GNOME 通常会锁定钥匙环，下次读取需重新解锁       |
+| 另一个用户会话       | 完全隔离，无法访问                               |
 
 最终效果是：「登录时授权一次，之后会话内自动放行」，解决密钥静态存储问题。
 
@@ -165,7 +168,7 @@ seahorse
 1. **钥匙环主密码一旦遗忘，无法恢复**。加密数据库没有后门，只能删除 `login.keyring` 重建，其中所有凭据全部丢失。
 2. **在 SSH 会话或 cron 中不可用**。这类环境没有图形会话，钥匙环未解锁，`secret-tool` 会超时或返回空值。定时任务、systemd 服务需改用文件或 `systemd-creds`。
 3. **不要把 `secret-tool lookup` 的结果写进 `history`**。直接执行 `secret-tool lookup ...` 没问题（只输出到 stdout），但 `echo $(secret-tool lookup ...)` 这类命令会把明文留在 shell 历史里。
-4. **`~/.zshrc` 中的读取是惰性的还是立即的**。上述写法在每次启动交互式 shell 时都执行一次 `secret-tool`，如果钥匙环未解锁会触发弹窗。若想让弹窗只在实际使用该变量时才出现，可改为函数惰性求值。
+4. **`~/.zshrc` 中的读取是立即执行的**。上述写法在每次启动交互式 shell 时都执行一次 `secret-tool`，如果钥匙环未解锁会触发弹窗。若想让弹窗只在实际使用该变量时才出现，可改为函数惰性求值。
 5. **备份时注意 `~/.local/share/keyrings/`** 也应纳入备份范围，否则换机后所有凭据需重新录入。
 
 ----
@@ -181,7 +184,7 @@ pgrep -af gnome-keyring
 输出示例：
 
 ```
-7965 /usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/1000/keyring
+12345 /usr/bin/gnome-keyring-daemon --foreground --components=pkcs11,secrets --control-directory=/run/user/<UID>/keyring
 ```
 
 注意 `--components` 里必须包含 `secrets`，否则没有 Secret Service 接口。
@@ -196,7 +199,7 @@ busctl --user list | grep -i secret
 
 ```
 org.freedesktop.impl.portal.Secret    ...
-org.freedesktop.secrets               7965 gnome-keyring-d ...
+org.freedesktop.secrets               12345 gnome-keyring-d ...
 ```
 
 ### 确认钥匙环文件存在
@@ -206,7 +209,64 @@ ls -la ~/.local/share/keyrings/
 ```
 
 ```
--rw------- 1 user user 33998  12月 15 14:33 login.keyring
+-rw------- 1 user user 1234  1月  1 00:00 login.keyring
 ```
 
 `login.keyring` 就是默认钥匙环。
+
+----
+
+# 附录 B：新增与更新密钥
+
+新增与更新使用同一个命令，区别只在于属性键值对是否已存在。
+
+## 新增
+
+属性组合不存在时，`store` 创建新条目：
+
+```bash
+echo -n '<密码>' | secret-tool store \
+  --label='<显示名称>' \
+  service <服务名> key <键名>
+```
+
+完成后可用 `secret-tool search --all service <服务名>` 确认条目已出现。
+
+## 更新
+
+### 命令行覆盖
+
+对已存在的属性组合再执行一次 `store`，直接覆盖为新密码，条目本身不重建：
+
+```bash
+echo -n '<新密码>' | secret-tool store \
+  --label='<显示名称>' \
+  service <服务名> key <键名>
+```
+
+`--label` 可省略，省略后条目原有说明保持不变。
+
+### 图形界面编辑
+
+```bash
+seahorse
+```
+
+在「密码和密钥」中找到对应条目（列表里显示的是 `--label` 的内容），双击展开「密码」字段修改。
+
+区分条目的依据是 `service` 和 `key` 两个属性，不是 `label`。若误操作成新建条目，属性对不上，`lookup` 仍取不到新值。
+
+### 先删除再写入
+
+```bash
+secret-tool clear service <服务名> key <键名>
+echo -n '<新密码>' | secret-tool store --label='<显示名称>' service <服务名> key <键名>
+```
+
+`clear` 对不存在的条目不会报错，可放心执行；但它不提示确认，误删即丢失原值。
+
+## 生效范围
+
+改动只落在钥匙环里。已在运行的程序进程仍持有旧值，需重启该程序让它重新读取。
+
+程序若通过 `~/.zshrc` 里的 `secret-tool lookup` 取值，还需新开终端或重启启动它的程序，因为 `export` 只在 shell 启动时执行一次。
