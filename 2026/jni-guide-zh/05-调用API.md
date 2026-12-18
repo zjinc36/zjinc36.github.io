@@ -1,4 +1,8 @@
+[← 返回目录](README.md)
+
 # 第 5 章：调用 API
+
+> 翻译自：[Java Native Interface Specification: 5 - The Invocation API](https://docs.oracle.com/en/java/javase/17/docs/specs/jni/invocation.html)
 
 调用 API（Invocation API）允许软件厂商把 Java 虚拟机加载进任意本地应用程序。厂商无需链接 Java 虚拟机源代码，就能交付支持 Java 的应用程序。
 

@@ -1,5 +1,9 @@
 # ASM 4.0 —— Java 字节码工程库（中文翻译）
 
+## 前言（大前提）
+
+> **本目录内容为个人自行翻译，仅供个人学习与工具书查询之用；翻译难免有不准之处，请多担待。**
+
 本目录是 Eric Bruneton 所著 **[《ASM 4.0 — A Java bytecode engineering library》](https://asm.ow2.io/asm4-guide.pdf)**
 （Version 2.0, September 2011，共 154 页）的完整中文翻译，按原书章节组织为Markdown 文件。
 

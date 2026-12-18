@@ -1,4 +1,8 @@
+[← 返回目录](README.md)
+
 # 第 4 章：JNI 函数
+
+> 翻译自：[Java Native Interface Specification: 4 - JNI Functions](https://docs.oracle.com/en/java/javase/17/docs/specs/jni/functions.html)
 
 本章是 JNI 函数的参考章节。它提供了所有 JNI 函数的完整列表，并给出了 JNI 函数表的精确布局。
 

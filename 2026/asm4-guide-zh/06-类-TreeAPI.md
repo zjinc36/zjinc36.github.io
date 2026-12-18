@@ -1,6 +1,8 @@
+[← 返回目录](README.md)
+
 # 目录
 
-目录：[ASM4中文指南](2026/asm4-guide-zh/README.md)
+目录：[ASM4中文指南](README.md)
 
 # 6. 类（Tree API）
 

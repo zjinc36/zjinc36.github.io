@@ -307,8 +307,7 @@
 
 ### JavaSE安全编码指北
 
-- [JavaSE安全编码_01_基础知识](2025/20250425-JavaSE安全编码_01_基础知识.md)
-- [JavaSE安全编码_02_拒绝服务](2025/20250425-JavaSE安全编码_02_拒绝服务)
+- [Secure Coding Guidelines for Java SE（中文翻译）](2026/javaSE-secure-coding-guidelines-zh/README.md)
 
 ### Java内存
 
@@ -441,10 +440,10 @@
 
 ## Kafka
 
-- [项目遇到的问题之Kafka](2017/20170915-项目遇到的问题之Kafka.md)
 - [Kafka机器数量计算](2019/20190907-Kafka机器数量计算.md)
 - [Kafka压力测试](2019/20190907-Kafka压力测试.md)
 - [Kafka工作流程分析](2020/20200915-Kafka工作流程分析.md)
+- [项目遇到的问题之Kafka](2017/20170915-项目遇到的问题之Kafka.md)
 
 ## Kubernetes
 

@@ -1,5 +1,9 @@
 # Java 本地接口规范（JNI 中文翻译）
 
+## 前言（大前提）
+
+> **本目录内容为个人自行翻译，仅供个人学习与工具书查询之用；翻译难免有不准之处，请多担待。**
+
 本目录是 Oracle 官方 **[《Java Native Interface Specification》](https://docs.oracle.com/en/java/javase/17/docs/specs/jni/index.html)**（Java SE 17 版）的完整中文翻译，按原文章节组织为 Markdown 文件。
 
 原文来源：<https://docs.oracle.com/en/java/javase/17/docs/specs/jni/>
