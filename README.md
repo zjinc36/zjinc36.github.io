@@ -506,6 +506,7 @@
 
 ## PDF语法
 
+- [《PDF Reference 1.7（第六版）中文翻译》](2026/pdf-reference-1-7-zh/README.md)
 - [《PDF Explained（《PDF 解析》中文翻译版）》](2026/pdf-explained-zh/README.md)
 - [PDF内置对象](2022/20221117-PDF内置对象.md)
 - [PDF文件格式](2022/20221117-PDF文件格式.md)
