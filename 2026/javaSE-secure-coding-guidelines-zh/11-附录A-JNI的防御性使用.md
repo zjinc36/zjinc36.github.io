@@ -1,4 +1,4 @@
-[← 返回目录](README.md)
+[← 返回目录](2026/javaSE-secure-coding-guidelines-zh/README.md)
 
 # 附录 A：Java 本地接口（JNI）的防御性使用
 

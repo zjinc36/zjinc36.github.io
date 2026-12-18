@@ -1,4 +1,4 @@
-[← 返回目录](README.md)
+[← 返回目录](2026/jni-guide-zh/README.md)
 
 # 第 4 章：JNI 函数
 
@@ -1363,7 +1363,7 @@ JDK/JRE 1.6
 
 ## 调用实例方法
 
-从本地代码调用方法时，务必注意这些方法是否可能是[调用方敏感的](02-设计概览.md#calling-caller-sensitive-methods)。
+从本地代码调用方法时，务必注意这些方法是否可能是[调用方敏感的](2026/jni-guide-zh/02-设计概览.md#calling-caller-sensitive-methods)。
 
 ### GetMethodID
 
@@ -1707,7 +1707,7 @@ Java 方法执行期间抛出的异常。
 
 ## 调用静态方法
 
-从本地代码调用方法时，务必注意这些方法是否可能是[调用方敏感的](02-设计概览.md#calling-caller-sensitive-methods)。
+从本地代码调用方法时，务必注意这些方法是否可能是[调用方敏感的](2026/jni-guide-zh/02-设计概览.md#calling-caller-sensitive-methods)。
 
 ### GetStaticMethodID
 

@@ -12,11 +12,11 @@
 
 | 原文文件 | 对应章节 | 中文文件 |
 | --- | --- | --- |
-| [intro.html](https://docs.oracle.com/en/java/javase/17/docs/specs/jni/intro.html) | 第 1 章：简介（Introduction） | [`01-简介.md`](01-简介.md) |
-| [design.html](https://docs.oracle.com/en/java/javase/17/docs/specs/jni/design.html) | 第 2 章：设计概览（Design Overview） | [`02-设计概览.md`](02-设计概览.md) |
-| [types.html](https://docs.oracle.com/en/java/javase/17/docs/specs/jni/types.html) | 第 3 章：JNI 类型和数据结构（JNI Types and Data Structures） | [`03-类型与数据结构.md`](03-类型与数据结构.md) |
-| [functions.html](https://docs.oracle.com/en/java/javase/17/docs/specs/jni/functions.html) | 第 4 章：JNI 函数（JNI Functions） | [`04-JNI函数.md`](04-JNI函数.md) |
-| [invocation.html](https://docs.oracle.com/en/java/javase/17/docs/specs/jni/invocation.html) | 第 5 章：调用 API（The Invocation API） | [`05-调用API.md`](05-调用API.md) |
+| [intro.html](https://docs.oracle.com/en/java/javase/17/docs/specs/jni/intro.html) | 第 1 章：简介（Introduction） | [`01-简介.md`](2026/jni-guide-zh/01-简介.md) |
+| [design.html](https://docs.oracle.com/en/java/javase/17/docs/specs/jni/design.html) | 第 2 章：设计概览（Design Overview） | [`02-设计概览.md`](2026/jni-guide-zh/02-设计概览.md) |
+| [types.html](https://docs.oracle.com/en/java/javase/17/docs/specs/jni/types.html) | 第 3 章：JNI 类型和数据结构（JNI Types and Data Structures） | [`03-类型与数据结构.md`](2026/jni-guide-zh/03-类型与数据结构.md) |
+| [functions.html](https://docs.oracle.com/en/java/javase/17/docs/specs/jni/functions.html) | 第 4 章：JNI 函数（JNI Functions） | [`04-JNI函数.md`](2026/jni-guide-zh/04-JNI函数.md) |
+| [invocation.html](https://docs.oracle.com/en/java/javase/17/docs/specs/jni/invocation.html) | 第 5 章：调用 API（The Invocation API） | [`05-调用API.md`](2026/jni-guide-zh/05-调用API.md) |
 
 > 说明：Java SE 17 版的 JNI 规范是目前最新、最完整的官方规范，包含全部 5 章，覆盖了 Java 8 旧版 Guide 中的全部内容，并新增了 Module Operations（`GetModule`）等条目。
 

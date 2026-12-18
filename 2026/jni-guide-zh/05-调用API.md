@@ -1,4 +1,4 @@
-[← 返回目录](README.md)
+[← 返回目录](2026/jni-guide-zh/README.md)
 
 # 第 5 章：调用 API
 
@@ -68,7 +68,7 @@ jvm->DestroyJavaVM();
 
 ### 附加到虚拟机
 
-JNI 接口指针（`JNIEnv`）只在当前线程中有效。如果另一个线程需要访问 Java 虚拟机，它必须首先调用 `AttachCurrentThread()` 把自身附加到虚拟机，并获得一个 JNI 接口指针。一旦附加到虚拟机，本地线程就会像在本地方法中运行的普通 Java 线程一样工作，唯一的例外是调用[调用方敏感方法](02-设计概览.md#calling-caller-sensitive-methods)时没有 Java 调用方。本地线程保持附加到虚拟机的状态，直到它调用 `DetachCurrentThread()` 把自身分离。
+JNI 接口指针（`JNIEnv`）只在当前线程中有效。如果另一个线程需要访问 Java 虚拟机，它必须首先调用 `AttachCurrentThread()` 把自身附加到虚拟机，并获得一个 JNI 接口指针。一旦附加到虚拟机，本地线程就会像在本地方法中运行的普通 Java 线程一样工作，唯一的例外是调用[调用方敏感方法](2026/jni-guide-zh/02-设计概览.md#calling-caller-sensitive-methods)时没有 Java 调用方。本地线程保持附加到虚拟机的状态，直到它调用 `DetachCurrentThread()` 把自身分离。
 
 被附加的线程应当具有足够的栈空间来执行合理数量的工作。每个线程的栈空间分配是特定于操作系统的。例如，使用 pthreads 时，栈大小可以在传给 `pthread_create` 的 `pthread_attr_t` 参数中指定。
 
