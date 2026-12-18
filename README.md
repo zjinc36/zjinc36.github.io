@@ -86,6 +86,15 @@
 - [CSS_11_定位](2022/20220429-CSS_11_定位.md)
 - [CSS_12_字体](2022/20220504-CSS_12_字体.md)
 
+## CopilotCli配置
+
+- [CopilotCli 全局配置](2026/20261218-CopilotCli-全局配置.md)
+- [CopilotCli 插件](2026/20261218-CopilotCli-插件.md)
+- [CopilotCli SKILL](2026/20261218-CopilotCli-SKILL.md)
+- [CopilotCli copilot-instructions.md](2026/20261218-CopilotCli-copilot-instructions.md)
+- [CopilotCli MCP](2026/20261218-CopilotCli-MCP.md)
+
+
 ## Docker
 
 - [docker简介](2019/20191123-docker简介.md)

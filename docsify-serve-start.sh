@@ -1,5 +1,11 @@
 #!/bin/bash
 
+# autostart runs without loading shell config; ensure docsify is on PATH
+export PATH="$HOME/.npm-global/bin:$PATH"
+
+# default to the repository directory containing this script
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 while (( "$#" )); do
   case "$1" in
     --path)
@@ -23,5 +29,5 @@ done
 # set positional arguments in their proper place
 eval set -- "$PARAMS"
 
-command="docsify serve ${path:-.}"
+command="docsify serve ${path:-$script_dir}"
 echo $command && eval $command

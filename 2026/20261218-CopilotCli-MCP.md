@@ -1,0 +1,119 @@
+# CopilotCli MCP
+
+## 1. 配置位置
+
+`~/.copilot/mcp-config.json`，定义 MCP 服务器。
+
+## 2. 已配置的 MCP 服务器
+
+| 名称              | 类型  | 启动方式                              | 用途               | 环境变量                                           |
+| ----------------- | ----- | ------------------------------------- | ------------------ | -------------------------------------------------- |
+| `mcp-atlassian`   | stdio | `mcp-atlassian`                       | Jira / Confluence  | `CONFLUENCE_PERSONAL_TOKEN`、`JIRA_PERSONAL_TOKEN` |
+| `mcp-grafana-cn`  | stdio | `uvx mcp-grafana`                     | Grafana            | `GRAFANA_PASSWORD`                                 |
+| `mcp-kibana`      | stdio | `uvx kibana-mcp`                      | Kibana / ES        | `KIBANA_PASSWORD`                                  |
+| `datagrip`        | http  | `http://127.0.0.1:64402/stream`       | DataGrip 集成      | —                                                  |
+| `context7`        | stdio | `npx -y @upstash/context7-mcp@latest` | 库文档检索         | —                                                  |
+| `chrome-devtools` | stdio | `npx -y chrome-devtools-mcp@latest`   | 浏览器调试         | —                                                  |
+| `idea`            | http  | `http://127.0.0.1:64342/stream`       | JetBrains IDE 集成 | —                                                  |
+
+### 2.1 各项 MCP 详细配置
+
+`~/.copilot/mcp-config.json` 实际内容如下（凭据为 `${VAR}` 占位符，真实值走环境变量）：
+
+````json
+{
+  "mcpServers": {
+    "mcp-atlassian": {
+      "tools": [
+        "*"
+      ],
+      "command": "mcp-atlassian",
+      "args": [],
+      "env": {
+        "CONFLUENCE_URL": "https://<confluence-host>/",
+        "CONFLUENCE_PERSONAL_TOKEN": "${CONFLUENCE_PERSONAL_TOKEN}",
+        "JIRA_URL": "https://<jira-host>/",
+        "JIRA_PERSONAL_TOKEN": "${JIRA_PERSONAL_TOKEN}",
+        "ALL_PROXY": "",
+        "all_proxy": ""
+      }
+    },
+    "mcp-grafana-cn": {
+      "command": "uvx",
+      "args": [
+        "mcp-grafana"
+      ],
+      "env": {
+        "GRAFANA_URL": "https://<grafana-host>",
+        "GRAFANA_USERNAME": "readonly",
+        "GRAFANA_PASSWORD": "${GRAFANA_PASSWORD}"
+      }
+    },
+    "mcp-kibana": {
+      "command": "uvx",
+      "args": [
+        "kibana-mcp"
+      ],
+      "env": {
+        "KIBANA_URL": "https://<kibana-host>/",
+        "KIBANA_USERNAME": "readonly",
+        "KIBANA_PASSWORD": "${KIBANA_PASSWORD}"
+      }
+    },
+    "datagrip": {
+      "url": "http://127.0.0.1:64402/stream",
+      "type": "http"
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ]
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ]
+    },
+    "idea": {
+      "url": "http://127.0.0.1:64342/stream",
+      "type": "http"
+    }
+  }
+}
+````
+
+## 3. 凭据不出现在配置文件中的方式
+
+`env` 的值支持 `${VAR}` 展开，密码等密钥用环境变量占位符，真实值不落盘：
+
+1. 密钥存入 GNOME 钥匙环；
+2. `~/.zshrc` 用 `secret-tool lookup` 导出为环境变量；
+3. `mcp-config.json` 的 `env` 写 `${VAR}`，CLI 启动子进程时展开。
+
+```bash
+export CONFLUENCE_PERSONAL_TOKEN='...'
+export JIRA_PERSONAL_TOKEN='...'
+export GRAFANA_PASSWORD='...'
+export KIBANA_PASSWORD='...'
+```
+
+具体操作见 [Ubuntu加密MCP配置中的密钥](20261215-Ubuntu加密MCP配置中的密钥.md)。
+
+## 4. 管理命令
+
+```bash
+copilot mcp list        # 列出用户 MCP 与内置 MCP
+```
+
+内置 MCP：`computer-use`（默认禁用）、`github-mcp-server`。
+
+----
+
+# 关联
+
+- [CopilotCli 全局配置](20261218-CopilotCli-全局配置.md)
+- [Ubuntu加密MCP配置中的密钥](20261215-Ubuntu加密MCP配置中的密钥.md)
