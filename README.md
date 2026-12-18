@@ -114,10 +114,6 @@
 
 - [电商数仓每个层级表的依赖关系](2020/20200924-电商数仓每个层级表的依赖关系.md)
 
-## EasyUI
-
-- [EasyUI](2022/20220505-EasyUI.md)
-
 ## Elasticsearch
 
 - [Elasticsearch_01_ElasticSearch简介](2022/20220222-Elasticsearch_01_ElasticSearch简介.md)
@@ -126,10 +122,6 @@
 - [Elasticsearch_04_ElasticSearch正排索引和倒排索引](2022/20220222-Elasticsearch_04_ElasticSearch正排索引和倒排索引.md)
 - [Elasticsearch_05_Mapping](2022/20220222-Elasticsearch_05_Mapping.md)
 - [Elasticsearch_06_Elasticsearch的RestAPI](2022/20220222-Elasticsearch_06_Elasticsearch的RestAPI.md)
-
-## Excel
-
-- [Excel冻结窗格以锁定行和列](2020/20200229-Excel冻结窗格以锁定行和列.md)
 
 ## Eclipse使用日志
 
