@@ -112,7 +112,7 @@
 - [Java 虚拟机接口](#java-vm-interface)
   - [GetJavaVM](#getjavavm)
 
-## 接口函数表
+## 接口函数表 <a id="interface-function-table"></a>
 
 每个函数都可以通过 *JNIEnv* 参数在一个固定偏移处访问。*JNIEnv* 类型是指向一个结构的指针，该结构存储所有 JNI 函数指针。其定义如下：
 
@@ -403,18 +403,18 @@ const struct JNINativeInterface ... = {
   };
 ```
 
-## 常量
+## 常量 <a id="constants"></a>
 
 JNI API 中通用若干常量。
 
-### 布尔值
+### 布尔值 <a id="boolean-values"></a>
 
 ```
 #define JNI_FALSE 0
 #define JNI_TRUE 1
 ```
 
-### 返回码
+### 返回码 <a id="return-codes"></a>
 
 JNI 函数的通用返回值常量。
 
@@ -428,9 +428,9 @@ JNI 函数的通用返回值常量。
 #define JNI_EINVAL       (-6)              /* invalid arguments */
 ```
 
-## 版本信息
+## 版本信息 <a id="version-information"></a>
 
-### GetVersion
+### GetVersion <a id="getversion"></a>
 
 `jint GetVersion(JNIEnv *env);`
 
@@ -461,7 +461,7 @@ JNI 函数的通用返回值常量。
 
 高 16 位返回主版本号，低 16 位返回次版本号。
 
-### 版本常量
+### 版本常量 <a id="version-constants"></a>
 
 ```
 #define JNI_VERSION_1_1 0x00010001
@@ -473,9 +473,9 @@ JNI 函数的通用返回值常量。
 #define JNI_VERSION_10  0x000a0000
 ```
 
-## 类操作
+## 类操作 <a id="class-operations"></a>
 
-### DefineClass
+### DefineClass <a id="defineclass"></a>
 
 `jclass DefineClass(JNIEnv *env, const char *name, jobject loader, const jbyte *buf, jsize bufLen);`
 
@@ -511,7 +511,7 @@ JNI 函数的通用返回值常量。
 
 `SecurityException`：如果调用方试图在 "java" 包树中定义类。
 
-### FindClass
+### FindClass <a id="findclass"></a>
 
 `jclass FindClass(JNIEnv *env, const char *name);`
 
@@ -562,7 +562,7 @@ JNI 函数的通用返回值常量。
 
 `OutOfMemoryError`：如果系统内存耗尽。
 
-### GetSuperclass
+### GetSuperclass <a id="getsuperclass"></a>
 
 `jclass GetSuperclass(JNIEnv *env, jclass clazz);`
 
@@ -584,7 +584,7 @@ JNI 函数的通用返回值常量。
 
 返回由 `clazz` 表示的类的超类，或 `NULL`。
 
-### IsAssignableFrom
+### IsAssignableFrom <a id="isassignablefrom"></a>
 
 `jboolean IsAssignableFrom(JNIEnv *env, jclass clazz1, jclass clazz2);`
 
@@ -610,9 +610,9 @@ JNI 函数的通用返回值常量。
 - 第一个类是第二个类的子类。
 - 第一个类以第二个类作为其接口之一。
 
-## 模块操作
+## 模块操作 <a id="module-operations"></a>
 
-### GetModule
+### GetModule <a id="getmodule"></a>
 
 `jobject GetModule(JNIEnv *env, jclass clazz);`
 
@@ -636,9 +636,9 @@ JNI 函数的通用返回值常量。
 
 JDK/JRE 9
 
-## 异常
+## 异常 <a id="exceptions"></a>
 
-### Throw
+### Throw <a id="throw"></a>
 
 `jint Throw(JNIEnv *env, jthrowable obj);`
 
@@ -662,7 +662,7 @@ JDK/JRE 9
 
 `java.lang.Throwable` 对象 `obj`。
 
-### ThrowNew
+### ThrowNew <a id="thrownew"></a>
 
 `jint ThrowNew(JNIEnv *env, jclass clazz, const char *message);`
 
@@ -688,7 +688,7 @@ JDK/JRE 9
 
 新构造的 `java.lang.Throwable` 对象。
 
-### ExceptionOccurred
+### ExceptionOccurred <a id="exceptionoccurred"></a>
 
 `jthrowable ExceptionOccurred(JNIEnv *env);`
 
@@ -706,7 +706,7 @@ JDK/JRE 9
 
 返回当前正在被抛出的异常对象，或如果当前没有异常被抛出则返回 `NULL`。
 
-### ExceptionDescribe
+### ExceptionDescribe <a id="exceptiondescribe"></a>
 
 `void ExceptionDescribe(JNIEnv *env);`
 
@@ -720,7 +720,7 @@ JDK/JRE 9
 
 `env`：JNI 接口指针，不得为 `NULL`。
 
-### ExceptionClear
+### ExceptionClear <a id="exceptionclear"></a>
 
 `void ExceptionClear(JNIEnv *env);`
 
@@ -734,7 +734,7 @@ JDK/JRE 9
 
 `env`：JNI 接口指针，不得为 `NULL`。
 
-### FatalError
+### FatalError <a id="fatalerror"></a>
 
 `void FatalError(JNIEnv *env, const char *msg);`
 
@@ -750,7 +750,7 @@ JDK/JRE 9
 
 `msg`：错误消息。字符串以修改版 UTF-8 编码。可以为 `NULL` 值。
 
-### ExceptionCheck
+### ExceptionCheck <a id="exceptioncheck"></a>
 
 我们引入一个便利函数，用于检查未决异常，而不创建指向异常对象的局部引用。
 
@@ -766,11 +766,11 @@ JDK/JRE 9
 
 `env`：JNI 接口指针，不得为 `NULL`。
 
-## 全局引用与局部引用
+## 全局引用与局部引用 <a id="global-and-local-references"></a>
 
-### 全局引用
+### 全局引用 <a id="global-references"></a>
 
-### NewGlobalRef
+### NewGlobalRef <a id="newglobalref"></a>
 
 `jobject NewGlobalRef(JNIEnv *env, jobject obj);`
 
@@ -796,7 +796,7 @@ JDK/JRE 9
 - 系统内存耗尽
 - `obj` 是一个弱全局引用且已被垃圾收集
 
-### DeleteGlobalRef
+### DeleteGlobalRef <a id="deleteglobalref"></a>
 
 `void DeleteGlobalRef(JNIEnv *env, jobject globalRef);`
 
@@ -812,11 +812,11 @@ JDK/JRE 9
 
 `globalRef`：一个全局引用。可以为 `NULL` 值，此时该函数不执行任何操作。
 
-### 局部引用
+### 局部引用 <a id="local-references"></a>
 
 局部引用在本地方法调用期间有效。它们在本地方法返回后自动释放。每个局部引用都会消耗一定数量的 Java 虚拟机资源。程序员需要确保本地方法不会过度分配局部引用。尽管局部引用在本地方法返回 Java 后会自动释放，但过度分配局部引用可能导致虚拟机在本地方法执行期间内存耗尽。
 
-### DeleteLocalRef
+### DeleteLocalRef <a id="deletelocalref"></a>
 
 `void DeleteLocalRef(JNIEnv *env, jobject localRef);`
 
@@ -834,7 +834,7 @@ JDK/JRE 9
 
 **注意**：JDK/JRE 1.1 提供了上面的 `DeleteLocalRef` 函数，以便程序员可以手动删除局部引用。例如，如果本地代码遍历一个可能很大的对象数组，并在每次迭代中使用一个元素，那么在下一次迭代创建新的局部引用之前，删除对不再使用的数组元素的局部引用是一种好做法。自 JDK/JRE 1.2 起，又提供了一组用于局部引用生命周期管理的函数。它们是下面列出的四个函数。
 
-### EnsureLocalCapacity
+### EnsureLocalCapacity <a id="ensurelocalcapacity"></a>
 
 `jint EnsureLocalCapacity(JNIEnv *env, jint capacity);`
 
@@ -864,7 +864,7 @@ JDK/JRE 9
 
 JDK/JRE 1.2
 
-### PushLocalFrame
+### PushLocalFrame <a id="pushlocalframe"></a>
 
 `jint PushLocalFrame(JNIEnv *env, jint capacity);`
 
@@ -892,7 +892,7 @@ JDK/JRE 1.2
 
 JDK/JRE 1.2
 
-### PopLocalFrame
+### PopLocalFrame <a id="poplocalframe"></a>
 
 `jobject PopLocalFrame(JNIEnv *env, jobject result);`
 
@@ -918,7 +918,7 @@ JDK/JRE 1.2
 
 JDK/JRE 1.2
 
-### NewLocalRef
+### NewLocalRef <a id="newlocalref"></a>
 
 `jobject NewLocalRef(JNIEnv *env, jobject ref);`
 
@@ -948,7 +948,7 @@ JDK/JRE 1.2
 
 JDK/JRE 1.2
 
-## 弱全局引用
+## 弱全局引用 <a id="weak-global-references"></a>
 
 弱全局引用是一种特殊的全局引用。与普通全局引用不同，弱全局引用允许底层 Java 对象被垃圾收集。任何使用全局引用或局部引用的场合都可以使用弱全局引用。
 
@@ -962,7 +962,7 @@ JDK/JRE 1.2
 
 相反，建议使用 `NewLocalRef` 或 `NewGlobalRef` 之一来获取指向底层对象的（强）局部引用或全局引用。如果对象已被释放，这些函数将返回 `NULL`。否则，新引用将阻止底层对象被释放。如果新引用非 `NULL`，就可以用它来访问底层对象，并在不再需要该访问时删除它。
 
-### NewWeakGlobalRef
+### NewWeakGlobalRef <a id="newweakglobalref"></a>
 
 `jweak NewWeakGlobalRef(JNIEnv *env, jobject obj);`
 
@@ -996,7 +996,7 @@ JDK/JRE 1.2
 
 JDK/JRE 1.2
 
-### DeleteWeakGlobalRef
+### DeleteWeakGlobalRef <a id="deleteweakglobalref"></a>
 
 `void DeleteWeakGlobalRef(JNIEnv *env, jweak obj);`
 
@@ -1016,9 +1016,9 @@ JDK/JRE 1.2
 
 JDK/JRE 1.2
 
-## 对象操作
+## 对象操作 <a id="object-operations"></a>
 
-### AllocObject
+### AllocObject <a id="allocobject"></a>
 
 `jobject AllocObject(JNIEnv *env, jclass clazz);`
 
@@ -1048,7 +1048,7 @@ clazz 参数不得引用数组类。
 
 `OutOfMemoryError`：如果系统内存耗尽。
 
-### NewObject, NewObjectA, NewObjectV
+### NewObject, NewObjectA, NewObjectV <a id="newobject-newobjecta-newobjectv"></a>
 
 `jobject NewObject(JNIEnv *env, jclass clazz, jmethodID methodID, ...);`
 
@@ -1116,7 +1116,7 @@ NewObjectV 的附加参数：
 
 构造函数抛出的任何异常。
 
-### GetObjectClass
+### GetObjectClass <a id="getobjectclass"></a>
 
 `jclass GetObjectClass(JNIEnv *env, jobject obj);`
 
@@ -1136,7 +1136,7 @@ NewObjectV 的附加参数：
 
 返回一个 Java 类对象。
 
-### GetObjectRefType
+### GetObjectRefType <a id="getobjectreftype"></a>
 
 `jobjectRefType GetObjectRefType(JNIEnv* env, jobject obj);`
 
@@ -1185,7 +1185,7 @@ JNIWeakGlobalRefType = 3
 
 JDK/JRE 1.6
 
-### IsInstanceOf
+### IsInstanceOf <a id="isinstanceof"></a>
 
 `jboolean IsInstanceOf(JNIEnv *env, jobject obj, jclass clazz);`
 
@@ -1207,7 +1207,7 @@ JDK/JRE 1.6
 
 如果 `obj` 能强制转换为 `clazz`，则返回 `JNI_TRUE`；否则返回 `JNI_FALSE`。`NULL` 对象可以强制转换为任何类。
 
-### IsSameObject
+### IsSameObject <a id="issameobject"></a>
 
 `jboolean IsSameObject(JNIEnv *env, jobject ref1, jobject ref2);`
 
@@ -1229,9 +1229,9 @@ JDK/JRE 1.6
 
 如果 `ref1` 和 `ref2` 指向同一个 Java 对象，或两者都为 `NULL`，则返回 `JNI_TRUE`；否则返回 `JNI_FALSE`。
 
-## 访问对象的字段
+## 访问对象的字段 <a id="accessing-fields-of-objects"></a>
 
-### GetFieldID
+### GetFieldID <a id="getfieldid"></a>
 
 `jfieldID GetFieldID(JNIEnv *env, jclass clazz, const char *name, const char *sig);`
 
@@ -1267,7 +1267,7 @@ JDK/JRE 1.6
 
 `OutOfMemoryError`：如果系统内存耗尽。
 
-### Get<type>Field 系列例程
+### Get<type>Field 系列例程 <a id="gettypefield-routines"></a>
 
 *NativeType* *Get<type>Field*`(JNIEnv *env, jobject obj, jfieldID fieldID);`
 
@@ -1315,7 +1315,7 @@ JDK/JRE 1.6
 
 返回字段的内容。
 
-### Set<type>Field 系列例程
+### Set<type>Field 系列例程 <a id="settypefield-routines"></a>
 
 `void` *Set<type>Field*`(JNIEnv *env, jobject obj, jfieldID fieldID,` *NativeType* `value);`
 
@@ -1361,11 +1361,11 @@ JDK/JRE 1.6
 
 `value`：字段的新值。
 
-## 调用实例方法
+## 调用实例方法 <a id="calling-instance-methods"></a>
 
 从本地代码调用方法时，务必注意这些方法是否可能是[调用方敏感的](2026/jni-guide-zh/02-设计概览.md#calling-caller-sensitive-methods)。
 
-### GetMethodID
+### GetMethodID <a id="getmethodid"></a>
 
 `jmethodID GetMethodID(JNIEnv *env, jclass clazz, const char *name, const char *sig);`
 
@@ -1401,7 +1401,7 @@ JDK/JRE 1.6
 
 `OutOfMemoryError`：如果系统内存耗尽。
 
-### Call<type>Method 系列例程、Call<type>MethodA 系列例程、Call<type>MethodV 系列例程
+### Call<type>Method 系列例程、Call<type>MethodA 系列例程、Call<type>MethodV 系列例程 <a id="calltypemethod-routines-calltypemethoda-routines-calltypemethodv-routines"></a>
 
 *NativeType* *Call<type>Method*`(JNIEnv *env, jobject obj, jmethodID methodID, ...);`
 
@@ -1487,7 +1487,7 @@ Call<type>MethodV 系列例程的附加参数：
 
 Java 方法执行期间抛出的异常。
 
-### CallNonvirtual<type>Method 系列例程、CallNonvirtual<type>MethodA 系列例程、CallNonvirtual<type>MethodV 系列例程
+### CallNonvirtual<type>Method 系列例程、CallNonvirtual<type>MethodA 系列例程、CallNonvirtual<type>MethodV 系列例程 <a id="callnonvirtualtypemethod-routines-callnonvirtualtypemethoda-routines-callnonvirtualtypemethodv-routines"></a>
 
 *NativeType* *CallNonvirtual<type>Method*`(JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID, ...);`
 
@@ -1575,9 +1575,9 @@ CallNonvirtual<type>MethodV 系列例程的附加参数：
 
 Java 方法执行期间抛出的异常。
 
-## 访问静态字段
+## 访问静态字段 <a id="accessing-static-fields"></a>
 
-### GetStaticFieldID
+### GetStaticFieldID <a id="getstaticfieldid"></a>
 
 `jfieldID GetStaticFieldID(JNIEnv *env, jclass clazz, const char *name, const char *sig);`
 
@@ -1611,7 +1611,7 @@ Java 方法执行期间抛出的异常。
 
 `OutOfMemoryError`：如果系统内存耗尽。
 
-### GetStatic<type>Field 系列例程
+### GetStatic<type>Field 系列例程 <a id="getstatictypefield-routines"></a>
 
 *NativeType* *GetStatic<type>Field*`(JNIEnv *env, jclass clazz, jfieldID fieldID);`
 
@@ -1659,7 +1659,7 @@ Java 方法执行期间抛出的异常。
 
 返回该静态字段的内容。
 
-### SetStatic<type>Field 系列例程
+### SetStatic<type>Field 系列例程 <a id="setstatictypefield-routines"></a>
 
 `void` *SetStatic<type>Field*`(JNIEnv *env, jclass clazz, jfieldID fieldID,` *NativeType* `value);`
 
@@ -1705,11 +1705,11 @@ Java 方法执行期间抛出的异常。
 
 `value`：字段的新值。
 
-## 调用静态方法
+## 调用静态方法 <a id="calling-static-methods"></a>
 
 从本地代码调用方法时，务必注意这些方法是否可能是[调用方敏感的](2026/jni-guide-zh/02-设计概览.md#calling-caller-sensitive-methods)。
 
-### GetStaticMethodID
+### GetStaticMethodID <a id="getstaticmethodid"></a>
 
 `jmethodID GetStaticMethodID(JNIEnv *env, jclass clazz, const char *name, const char *sig);`
 
@@ -1743,7 +1743,7 @@ Java 方法执行期间抛出的异常。
 
 `OutOfMemoryError`：如果系统内存耗尽。
 
-### CallStatic<type>Method 系列例程、CallStatic<type>MethodA 系列例程、CallStatic<type>MethodV 系列例程
+### CallStatic<type>Method 系列例程、CallStatic<type>MethodA 系列例程、CallStatic<type>MethodV 系列例程 <a id="callstatictypemethod-routines-callstatictypemethoda-routines-callstatictypemethodv-routines"></a>
 
 *NativeType* *CallStatic<type>Method*`(JNIEnv *env, jclass clazz, jmethodID methodID, ...);`
 
@@ -1827,7 +1827,7 @@ CallStatic<type>MethodV 系列例程的附加参数：
 
 Java 方法执行期间抛出的异常。
 
-## 字符串操作
+## 字符串操作 <a id="string-operations"></a>
 
 本规范对 JVM 如何在内部表示 Java 字符串不作任何假设。这些操作返回的字符串：
 
@@ -1839,7 +1839,7 @@ Java 方法执行期间抛出的异常。
 
 因此并不要求以 NULL 结尾。程序员应通过 [`GetStringLength()`](#getstringlength) 或 [`GetStringUTFLength()`](#getstringutflength) 确定所需的缓冲区容量。
 
-### NewString
+### NewString <a id="newstring"></a>
 
 `jstring NewString(JNIEnv *env, const jchar *unicodeChars, jsize len);`
 
@@ -1865,7 +1865,7 @@ Java 方法执行期间抛出的异常。
 
 `OutOfMemoryError`：如果系统内存耗尽。
 
-### GetStringLength
+### GetStringLength <a id="getstringlength"></a>
 
 `jsize GetStringLength(JNIEnv *env, jstring string);`
 
@@ -1885,7 +1885,7 @@ Java 方法执行期间抛出的异常。
 
 返回该 Java 字符串的长度。
 
-### GetStringChars
+### GetStringChars <a id="getstringchars"></a>
 
 `const jchar * GetStringChars(JNIEnv *env, jstring string, jboolean *isCopy);`
 
@@ -1909,7 +1909,7 @@ Java 方法执行期间抛出的异常。
 
 返回指向 Unicode 字符串的指针，或如果操作失败则返回 `NULL`。
 
-### ReleaseStringChars
+### ReleaseStringChars <a id="releasestringchars"></a>
 
 `void ReleaseStringChars(JNIEnv *env, jstring string, const jchar *chars);`
 
@@ -1927,7 +1927,7 @@ Java 方法执行期间抛出的异常。
 
 `chars`：指向 Unicode 字符串的指针，为先前由 `GetStringChars()` 返回的指针。
 
-### NewStringUTF
+### NewStringUTF <a id="newstringutf"></a>
 
 `jstring NewStringUTF(JNIEnv *env, const char *bytes);`
 
@@ -1951,7 +1951,7 @@ Java 方法执行期间抛出的异常。
 
 `OutOfMemoryError`：如果系统内存耗尽。
 
-### GetStringUTFLength
+### GetStringUTFLength <a id="getstringutflength"></a>
 
 `jsize GetStringUTFLength(JNIEnv *env, jstring string);`
 
@@ -1971,7 +1971,7 @@ Java 方法执行期间抛出的异常。
 
 返回该字符串的 UTF-8 长度。
 
-### GetStringUTFChars
+### GetStringUTFChars <a id="getstringutfchars"></a>
 
 `const char * GetStringUTFChars(JNIEnv *env, jstring string, jboolean *isCopy);`
 
@@ -1995,7 +1995,7 @@ Java 方法执行期间抛出的异常。
 
 返回指向修改版 UTF-8 字符串的指针，或如果操作失败则返回 `NULL`。
 
-### ReleaseStringUTFChars
+### ReleaseStringUTFChars <a id="releasestringutfchars"></a>
 
 `void ReleaseStringUTFChars(JNIEnv *env, jstring string, const char *utf);`
 
@@ -2015,7 +2015,7 @@ Java 方法执行期间抛出的异常。
 
 **注意**：在 JDK/JRE 1.1 中，程序员可以在用户提供的缓冲区中获取基本类型数组元素。自 JDK/JRE 1.2 起，提供了额外的函数集，允许本地代码在用户提供的缓冲区中获取 Unicode（UTF-16）或修改版 UTF-8 编码的字符。参见下面的函数。
 
-### GetStringRegion
+### GetStringRegion <a id="getstringregion"></a>
 
 `void GetStringRegion(JNIEnv *env, jstring str, jsize start, jsize len, jchar *buf);`
 
@@ -2045,7 +2045,7 @@ Java 方法执行期间抛出的异常。
 
 JDK/JRE 1.2
 
-### GetStringUTFRegion
+### GetStringUTFRegion <a id="getstringutfregion"></a>
 
 `void GetStringUTFRegion(JNIEnv *env, jstring str, jsize start, jsize len, char *buf);`
 
@@ -2079,7 +2079,7 @@ JDK/JRE 1.2
 
 JDK/JRE 1.2
 
-### GetStringCritical, ReleaseStringCritical
+### GetStringCritical, ReleaseStringCritical <a id="getstringcritical-releasestringcritical"></a>
 
 `const jchar * GetStringCritical(JNIEnv *env, jstring string, jboolean *isCopy);`
 
@@ -2107,9 +2107,9 @@ JDK/JRE 1.2
 
 JDK/JRE 1.2
 
-## 数组操作
+## 数组操作 <a id="array-operations"></a>
 
-### GetArrayLength
+### GetArrayLength <a id="getarraylength"></a>
 
 `jsize GetArrayLength(JNIEnv *env, jarray array);`
 
@@ -2129,7 +2129,7 @@ JDK/JRE 1.2
 
 返回该数组的长度。
 
-### NewObjectArray
+### NewObjectArray <a id="newobjectarray"></a>
 
 `jobjectArray NewObjectArray(JNIEnv *env, jsize length, jclass elementClass, jobject initialElement);`
 
@@ -2157,7 +2157,7 @@ JDK/JRE 1.2
 
 `OutOfMemoryError`：如果系统内存耗尽。
 
-### GetObjectArrayElement
+### GetObjectArrayElement <a id="getobjectarrayelement"></a>
 
 `jobject GetObjectArrayElement(JNIEnv *env, jobjectArray array, jsize index);`
 
@@ -2183,7 +2183,7 @@ JDK/JRE 1.2
 
 `ArrayIndexOutOfBoundsException`：如果 `index` 未指定数组中的合法索引。
 
-### SetObjectArrayElement
+### SetObjectArrayElement <a id="setobjectarrayelement"></a>
 
 `void SetObjectArrayElement(JNIEnv *env, jobjectArray array, jsize index, jobject value);`
 
@@ -2209,7 +2209,7 @@ JDK/JRE 1.2
 
 `ArrayStoreException`：如果 `value` 的类不是数组元素类的子类。
 
-### New<PrimitiveType>Array 系列例程
+### New<PrimitiveType>Array 系列例程 <a id="newprimitivetypearray-routines"></a>
 
 *ArrayType* *New<PrimitiveType>Array*`(JNIEnv *env, jsize length);`
 
@@ -2255,7 +2255,7 @@ JDK/JRE 1.2
 
 `OutOfMemoryError`：如果系统内存耗尽。
 
-### Get<PrimitiveType>ArrayElements 系列例程
+### Get<PrimitiveType>ArrayElements 系列例程 <a id="getprimitivetypearrayelements-routines"></a>
 
 *NativeType* `*`*Get<PrimitiveType>ArrayElements*`(JNIEnv *env,` *ArrayType* `array, jboolean *isCopy);`
 
@@ -2313,7 +2313,7 @@ JDK/JRE 1.2
 
 `OutOfMemoryError`：如果系统内存耗尽。
 
-### Release<PrimitiveType>ArrayElements 系列例程
+### Release<PrimitiveType>ArrayElements 系列例程 <a id="releaseprimitivearrayelements-routines"></a>
 
 `void` *Release<PrimitiveType>ArrayElements*`(JNIEnv *env,` *ArrayType* `array,` *NativeType* `*elems, jint mode);`
 
@@ -2321,7 +2321,7 @@ JDK/JRE 1.2
 
 `mode` 参数提供关于应如何释放数组缓冲区的信息。如果 `elems` 不是 `array` 中元素的副本，则 `mode` 无效果。否则，`mode` 具有如下表所示的影响：
 
-基本类型数组释放模式
+<a id="ReleaseMode"></a>基本类型数组释放模式
 
 | mode | 操作 |
 | --- | --- |
@@ -2373,7 +2373,7 @@ JDK/JRE 1.2
 
 `mode`：释放模式：`0`、`JNI_COMMIT` 或 `JNI_ABORT`。
 
-### Get<PrimitiveType>ArrayRegion 系列例程
+### Get<PrimitiveType>ArrayRegion 系列例程 <a id="getprimitivetypearrayregion-routines"></a>
 
 `void` *Get<PrimitiveType>ArrayRegion*`(JNIEnv *env,` *ArrayType* `array, jsize start, jsize len,` *NativeType* `*buf);`
 
@@ -2427,7 +2427,7 @@ JDK/JRE 1.2
 
 `ArrayIndexOutOfBoundsException`：如果该区域中的某个索引不合法。
 
-### Set<PrimitiveType>ArrayRegion 系列例程
+### Set<PrimitiveType>ArrayRegion 系列例程 <a id="setprimitivetypearrayregion-routines"></a>
 
 `void` *Set<PrimitiveType>ArrayRegion*`(JNIEnv *env,` *ArrayType* `array, jsize start, jsize len, const` *NativeType* `*buf);`
 
@@ -2483,7 +2483,7 @@ JDK/JRE 1.2
 
 **注意**：程序员可使用 *Get/Release<primitivetype>ArrayElements* 函数获取指向基本类型数组元素的指针。如果虚拟机支持固定，则返回指向原始数据的指针；否则进行复制。*Get/Release<primitivetype>ArrayCritical* 函数允许本地代码即使在虚拟机不支持固定的情况下也能获取指向数组元素的直接指针。
 
-### GetPrimitiveArrayCritical, ReleasePrimitiveArrayCritical
+### GetPrimitiveArrayCritical, ReleasePrimitiveArrayCritical <a id="getprimitivearraycritical-releaseprimitivearraycritical"></a>
 
 `void * GetPrimitiveArrayCritical(JNIEnv *env, jarray array, jboolean *isCopy);`
 
@@ -2558,9 +2558,9 @@ ReleasePrimitiveArrayCritical
 
 JDK/JRE 1.2
 
-## 注册本地方法
+## 注册本地方法 <a id="registering-native-methods"></a>
 
-### RegisterNatives
+### RegisterNatives <a id="registernatives"></a>
 
 `jint RegisterNatives(JNIEnv *env, jclass clazz, const JNINativeMethod *methods, jint nMethods);`
 
@@ -2604,7 +2604,7 @@ ReturnType (*fnPtr)(JNIEnv *env, jobject objectOrClass, ...);
 
 `NoSuchMethodError`：如果找不到指定的方法，或该方法不是 native 的。
 
-### UnregisterNatives
+### UnregisterNatives <a id="unregisternatives"></a>
 
 `jint UnregisterNatives(JNIEnv *env, jclass clazz);`
 
@@ -2626,9 +2626,9 @@ ReturnType (*fnPtr)(JNIEnv *env, jobject objectOrClass, ...);
 
 成功返回 "0"；失败返回负值。
 
-## 监视器操作
+## 监视器操作 <a id="monitor-operations"></a>
 
-### MonitorEnter
+### MonitorEnter <a id="monitorenter"></a>
 
 `jint MonitorEnter(JNIEnv *env, jobject obj);`
 
@@ -2656,7 +2656,7 @@ ReturnType (*fnPtr)(JNIEnv *env, jobject objectOrClass, ...);
 
 成功返回 "0"；失败返回负值。
 
-### MonitorExit
+### MonitorExit <a id="monitorexit"></a>
 
 `jint MonitorExit(JNIEnv *env, jobject obj);`
 
@@ -2682,7 +2682,7 @@ ReturnType (*fnPtr)(JNIEnv *env, jobject objectOrClass, ...);
 
 `IllegalMonitorStateException`：如果当前线程不拥有该监视器。
 
-## NIO 支持
+## NIO 支持 <a id="nio-support"></a>
 
 与 NIO 相关的入口点允许本地代码访问 `java.nio` 的*直接缓冲区*（direct buffer）。直接缓冲区的内容可能位于普通垃圾收集堆之外的本地内存中。关于直接缓冲区的信息，请参见 [NIO 包中的缓冲区](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/package-summary.html#buffers)以及 [`java.nio.ByteBuffer`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/ByteBuffer.html) 类的规范。
 
@@ -2694,7 +2694,7 @@ ReturnType (*fnPtr)(JNIEnv *env, jobject objectOrClass, ...);
 
 每个 Java 虚拟机实现都必须支持这些函数，但并非每个实现都要求支持对直接缓冲区的 JNI 访问。如果 JVM 不支持这种访问，则 `NewDirectByteBuffer` 和 `GetDirectBufferAddress` 函数必须总是返回 `NULL`，而 `GetDirectBufferCapacity` 函数必须总是返回 `-1`。如果 JVM *确实*支持这种访问，则这三个函数必须被实现为返回适当的值。
 
-### NewDirectByteBuffer
+### NewDirectByteBuffer <a id="newdirectbytebuffer"></a>
 
 `jobject NewDirectByteBuffer(JNIEnv* env, void* address, jlong capacity);`
 
@@ -2726,7 +2726,7 @@ ReturnType (*fnPtr)(JNIEnv *env, jobject objectOrClass, ...);
 
 JDK/JRE 1.4
 
-### GetDirectBufferAddress
+### GetDirectBufferAddress <a id="getdirectbufferaddress"></a>
 
 `void* GetDirectBufferAddress(JNIEnv* env, jobject buf);`
 
@@ -2752,7 +2752,7 @@ JDK/JRE 1.4
 
 JDK/JRE 1.4
 
-### GetDirectBufferCapacity
+### GetDirectBufferCapacity <a id="getdirectbuffercapacity"></a>
 
 `jlong GetDirectBufferCapacity(JNIEnv* env, jobject buf);`
 
@@ -2776,11 +2776,11 @@ JDK/JRE 1.4
 
 JDK/JRE 1.4
 
-## 反射支持
+## 反射支持 <a id="reflection-support"></a>
 
 如果程序员知道方法和字段的名称和类型，就可以使用 JNI 来调用 Java 方法或访问 Java 字段。Java 核心反射 API 允许程序员在运行时内省 Java 类。JNI 提供了一组转换函数，用于在 JNI 中使用的字段 ID 和方法 ID 与 Java 核心反射 API 中使用的字段对象和方法对象之间进行转换。
 
-### FromReflectedMethod
+### FromReflectedMethod <a id="fromreflectedmethod"></a>
 
 `jmethodID FromReflectedMethod(JNIEnv *env, jobject method);`
 
@@ -2804,7 +2804,7 @@ JDK/JRE 1.4
 
 JDK/JRE 1.2
 
-### FromReflectedField
+### FromReflectedField <a id="fromreflectedfield"></a>
 
 `jfieldID FromReflectedField(JNIEnv *env, jobject field);`
 
@@ -2828,7 +2828,7 @@ JDK/JRE 1.2
 
 JDK/JRE 1.2
 
-### ToReflectedMethod
+### ToReflectedMethod <a id="toreflectedmethod"></a>
 
 `jobject ToReflectedMethod(JNIEnv *env, jclass cls, jmethodID methodID, jboolean isStatic);`
 
@@ -2858,7 +2858,7 @@ JDK/JRE 1.2
 
 JDK/JRE 1.2
 
-### ToReflectedField
+### ToReflectedField <a id="toreflectedfield"></a>
 
 `jobject ToReflectedField(JNIEnv *env, jclass cls, jfieldID fieldID, jboolean isStatic);`
 
@@ -2888,9 +2888,9 @@ JDK/JRE 1.2
 
 JDK/JRE 1.2
 
-## Java 虚拟机接口
+## Java 虚拟机接口 <a id="java-vm-interface"></a>
 
-### GetJavaVM
+### GetJavaVM <a id="getjavavm"></a>
 
 `jint GetJavaVM(JNIEnv *env, JavaVM **vm);`
 

@@ -30,7 +30,7 @@
   - [DetachCurrentThread](#detachcurrentthread)
   - [GetEnv](#getenv)
 
-## 概述
+## 概述 <a id="overview"></a>
 
 下面的代码示例说明了如何使用调用 API 中的函数。在这个示例中，C++ 代码创建一个 Java 虚拟机并调用一个名为 `Main.test` 的静态方法。为清晰起见，我们省略了错误检查。
 
@@ -60,29 +60,29 @@ jvm->DestroyJavaVM();
 
 这个示例使用了 API 中的三个函数。调用 API 允许本地应用程序使用 JNI 接口指针来访问虚拟机特性。其设计类似于 Netscape 的 JRI 嵌入接口。
 
-### 创建虚拟机
+### 创建虚拟机 <a id="creating-the-vm"></a>
 
 `JNI_CreateJavaVM()` 函数加载并初始化一个 Java 虚拟机，并返回指向 JNI 接口指针的指针。调用 `JNI_CreateJavaVM()` 的线程被视为*主线程*。
 
 *注意：* 取决于操作系统，原始进程线程（primordial process thread）可能受到特殊处理，从而影响其作为普通 Java 线程正常工作的能力（例如栈大小受限，以及能够抛出 `StackOverflowError`）。强烈建议不要使用原始线程来加载 Java 虚拟机，而是为此专门创建一个新线程。
 
-### 附加到虚拟机
+### 附加到虚拟机 <a id="attaching-to-the-vm"></a>
 
 JNI 接口指针（`JNIEnv`）只在当前线程中有效。如果另一个线程需要访问 Java 虚拟机，它必须首先调用 `AttachCurrentThread()` 把自身附加到虚拟机，并获得一个 JNI 接口指针。一旦附加到虚拟机，本地线程就会像在本地方法中运行的普通 Java 线程一样工作，唯一的例外是调用[调用方敏感方法](2026/jni-guide-zh/02-设计概览.md#calling-caller-sensitive-methods)时没有 Java 调用方。本地线程保持附加到虚拟机的状态，直到它调用 `DetachCurrentThread()` 把自身分离。
 
 被附加的线程应当具有足够的栈空间来执行合理数量的工作。每个线程的栈空间分配是特定于操作系统的。例如，使用 pthreads 时，栈大小可以在传给 `pthread_create` 的 `pthread_attr_t` 参数中指定。
 
-### 从虚拟机分离
+### 从虚拟机分离 <a id="detaching-from-the-vm"></a>
 
 附加到虚拟机的本地线程在退出前必须调用 `DetachCurrentThread()` 把自身分离。如果调用栈上还有 Java 方法，线程就不能把自身分离。
 
-### 卸载虚拟机
+### 卸载虚拟机 <a id="unloading-the-vm"></a>
 
 `JNI_DestroyJavaVM()` 函数卸载一个 Java 虚拟机。
 
 虚拟机等到当前线程是唯一的非守护用户线程后才真正卸载。用户线程包括 Java 线程和已附加的本地线程。存在这一限制是因为 Java 线程或已附加的本地线程可能持有系统资源，例如锁、窗口等等。`VM` 无法自动释放这些资源。通过限制当前线程在虚拟机卸载时成为唯一正在运行的线程，释放任意线程所持有的系统资源的负担就落在了程序员身上。
 
-## 库与版本管理
+## 库与版本管理 <a id="library-and-version-management"></a>
 
 本地库既可以是动态链接的，也可以是静态链接的。库与虚拟机映像组合的方式取决于实现。对于库被视为已加载，`System.loadLibrary` 或等效 API 必须成功，这对动态链接库乃至静态链接库都适用。
 
@@ -96,7 +96,7 @@ JNI 接口指针（`JNIEnv`）只在当前线程中有效。如果另一个线�
 - 基于类加载器的名称空间隔离在本地库中得以保留。本地库无法轻易混合来自不同类加载器的类。
 - 此外，当对应的类加载器被垃圾收集时，本地库可以被卸载。
 
-### 对静态链接库的支持
+### 对静态链接库的支持 <a id="support-for-statically-linked-libraries"></a>
 
 以下规则适用于静态链接库，在下述示例中静态链接库名为 'L'：
 
@@ -111,11 +111,11 @@ JNI 接口指针（`JNIEnv`）只在当前线程中有效。如果另一个线�
 
 如果动态链接库定义了 `JNI_OnLoad_L` 和/或 `JNI_OnUnload_L` 函数，这些函数将被忽略。
 
-### 库生命周期函数钩子
+### 库生命周期函数钩子 <a id="library-lifecycle-function-hooks"></a>
 
 为便于版本控制和资源管理，JNI 库可以定义*加载*和*卸载*函数钩子。这些函数的命名取决于库是动态链接还是静态链接。
 
-### JNI_OnLoad
+### JNI_OnLoad <a id="jni_onload"></a>
 
 `jint JNI_OnLoad(JavaVM *vm, void *reserved);`
 
@@ -137,7 +137,7 @@ JNI 接口指针（`JNIEnv`）只在当前线程中有效。如果另一个线�
 
 返回所需的 `JNI_VERSION` 常量（另见 `GetVersion`）。
 
-### JNI_OnUnload
+### JNI_OnUnload <a id="jni_onunload"></a>
 
 `void JNI_OnUnload(JavaVM *vm, void *reserved);`
 
@@ -155,7 +155,7 @@ JNI 接口指针（`JNIEnv`）只在当前线程中有效。如果另一个线�
 
 `reserved`：未使用的指针。
 
-### JNI_OnLoad_L
+### JNI_OnLoad_L <a id="jni_onload_l"></a>
 
 `jint JNI_Onload_<L>(JavaVM *vm, void *reserved);`
 
@@ -181,7 +181,7 @@ JNI 接口指针（`JNIEnv`）只在当前线程中有效。如果另一个线�
 
 JDK/JRE 1.8
 
-### JNI_OnUnload_L
+### JNI_OnUnload_L <a id="jni_onunload_l"></a>
 
 `void JNI_OnUnload_<L>(JavaVM *vm, void *reserved);`
 
@@ -207,7 +207,7 @@ JDK/JRE 1.8
 
 加载本地库这一行为，是把该库及其本地入口点让 Java 虚拟机和运行时知晓并注册的完整过程。请注意，仅执行操作系统层面的操作来加载本地库（例如在 UNIX(R) 系统上执行 `dlopen`）并不能完全达成这一目标。通常由 Java 类加载器调用本地函数来执行对宿主操作系统的调用，后者把库加载进内存并返回该本地库的句柄。该句柄会被保存，并在后续搜索本地库入口点时使用。一旦成功返回句柄，Java 本地类加载器就完成加载过程，以注册该库。
 
-## 调用 API 函数
+## 调用 API 函数 <a id="invocation-api-functions"></a>
 
 `JavaVM` 类型是指向调用 API 函数表的指针。下面的代码示例展示了这个函数表。
 
@@ -231,7 +231,7 @@ const struct JNIInvokeInterface ... = {
 
 注意，三个调用 API 函数 `JNI_GetDefaultJavaVMInitArgs()`、`JNI_GetCreatedJavaVMs()` 和 `JNI_CreateJavaVM()` 不属于 JavaVM 函数表。这些函数可以在没有预先存在的 `JavaVM` 结构的情况下使用。
 
-### JNI_GetDefaultJavaVMInitArgs
+### JNI_GetDefaultJavaVMInitArgs <a id="jni_getdefaultjavavminitargs"></a>
 
 `jint JNI_GetDefaultJavaVMInitArgs(void *vm_args);`
 
@@ -249,7 +249,7 @@ const struct JNIInvokeInterface ... = {
 
 如果请求的版本受支持，返回 `JNI_OK`；如果请求的版本不受支持，返回 JNI 错误码（负数）。
 
-### JNI_GetCreatedJavaVMs
+### JNI_GetCreatedJavaVMs <a id="jni_getcreatedjavavms"></a>
 
 `jint JNI_GetCreatedJavaVMs(JavaVM **vmBuf, jsize bufLen, jsize *nVMs);`
 
@@ -273,7 +273,7 @@ const struct JNIInvokeInterface ... = {
 
 成功返回 `JNI_OK`；失败返回适当的 JNI 错误码（负数）。
 
-### JNI_CreateJavaVM
+### JNI_CreateJavaVM <a id="jni_createjavavm"></a>
 
 `jint JNI_CreateJavaVM(JavaVM **p_vm, void **p_env, void *vm_args);`
 
@@ -355,7 +355,7 @@ if (res < 0) ...
 
 成功返回 `JNI_OK`；失败返回适当的 JNI 错误码（负数）。
 
-### DestroyJavaVM
+### DestroyJavaVM <a id="destroyjavavm"></a>
 
 ```
 jint DestroyJavaVM(JavaVM *vm);
@@ -379,7 +379,7 @@ jint DestroyJavaVM(JavaVM *vm);
 
 不支持卸载虚拟机。
 
-### AttachCurrentThread
+### AttachCurrentThread <a id="attachcurrentthread"></a>
 
 `jint AttachCurrentThread(JavaVM *vm, void **p_env, void *thr_args);`
 
@@ -419,7 +419,7 @@ typedef struct JavaVMAttachArgs {
 
 成功返回 `JNI_OK`；失败返回适当的 JNI 错误码（负数）。
 
-### AttachCurrentThreadAsDaemon
+### AttachCurrentThreadAsDaemon <a id="attachcurrentthreadasdaemon"></a>
 
 `jint AttachCurrentThreadAsDaemon(JavaVM* vm, void** penv, void* args);`
 
@@ -443,7 +443,7 @@ typedef struct JavaVMAttachArgs {
 
 成功返回 `JNI_OK`；失败返回适当的 JNI 错误码（负数）。
 
-### DetachCurrentThread
+### DetachCurrentThread <a id="detachcurrentthread"></a>
 
 `jint DetachCurrentThread(JavaVM *vm);`
 
@@ -467,7 +467,7 @@ typedef struct JavaVMAttachArgs {
 
 成功返回 `JNI_OK`；失败返回适当的 JNI 错误码（负数）。
 
-### GetEnv
+### GetEnv <a id="getenv"></a>
 
 `jint GetEnv(JavaVM *vm, void **env, jint version);`
 
