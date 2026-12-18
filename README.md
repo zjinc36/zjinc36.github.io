@@ -14,9 +14,9 @@
 - [人工智能数学基础之线性代数](2019/20190817-人工智能数学基础之线性代数.md)
 - [线性回归](2019/20190817-线性回归.md)
 
-## ASM4中文指南
+## ASM4中文指北
 
-- [ASM4中文指南](2026/asm4-guide-zh/README.md)
+- [《ASM4中文指北》](2026/asm4-guide-zh/README.md)
 
 ## BigData
 
@@ -359,7 +359,7 @@
 
 ### Jni
 
-- [Java 本地接口规范（JNI 中文翻译）](2026/jni-guide-zh/README.md)
+- [《Java 本地接口规范（JNI 中文翻译）》](2026/jni-guide-zh/README.md)
 - [JNI基础与实践](2023/20231229-JNI基础与实践.md)
 - [JNI内存管理](2024/20240703-JNI内存管理.md)
 - [JNI调用时的内存管理](2025/20250211-JNI调用时的内存管理.md)
@@ -506,6 +506,7 @@
 
 ## PDF语法
 
+- [《PDF Explained（《PDF 解析》中文翻译版）》](2026/pdf-explained-zh/README.md)
 - [PDF内置对象](2022/20221117-PDF内置对象.md)
 - [PDF文件格式](2022/20221117-PDF文件格式.md)
 - [PDF图形对象和颜色空间](2022/20221121-PDF图形对象和颜色空间.md)
