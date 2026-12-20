@@ -435,6 +435,10 @@
 - [kubernetes_两种容器探针](2022/20220823-kubernetes_两种容器探针.md)
 - [kubenetes生产环境证书过期处理](2023/20230215-kubenetes生产环境证书过期处理.md)
 
+## LangChain
+
+- [《LangChain 从入门到实战（2026 版）课件中文整理》](2026/langChain-guide-zh/README.md)
+
 ## Learn Claude Code
 
 - [001_agent循环.md](2026/20260904-learnClaudeCode_001_agent循环.md)
