@@ -9,18 +9,18 @@
 ---
 #   创建maven项目
 
-![](../images/springboot/20190903004.png)
+![](../images/2019/09/20190903004-springboot.png)
 
 
-![](../images/springboot/20190903005.png)
+![](../images/2019/09/20190903005-springboot.png)
 
 
-![](../images/springboot/20190903006.png)
+![](../images/2019/09/20190903006-springboot.png)
 
 
 项目创建完成后的结构图
 
-![](../images/springboot/20190903007.png)
+![](../images/2019/09/20190903007.png)
 
 
 #   修改pom.xml文件
@@ -54,7 +54,7 @@
 
 #   创建示例代码
 
-![](../images/springboot/20190903008.png)
+![](../images/2019/09/20190903008.png)
 
 
 图片中的代码如下
@@ -81,10 +81,10 @@ public class MySpringBootApplication {
 `run as` -> `spring boot app`可以看到如下结果
 
 
-![](../images/springboot/20190903009.png)
+![](../images/2019/09/20190903009.png)
 
 
 在浏览器访问可以看到已经访问成功(页面出现错误是现在什么页面都没有)
 
-![](../images/springboot/20190903010.png)
+![](../images/2019/09/20190903010.png)
 
