@@ -10,7 +10,7 @@
 #   参数绑定的三种方式
 这是截图,具体代码在底下
 
-![](../images/springmvc/20191007003.png)
+![](../images/2019/10/20191007003.png)
 
 
 ##  方式一:使用`HttpServletRequest`

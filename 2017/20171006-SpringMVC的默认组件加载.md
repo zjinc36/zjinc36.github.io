@@ -14,7 +14,7 @@
 ### 方法一
 1.  处理器映射器
 
-![](../images/springmvc/20191006001.png)
+![](../images/2019/10/20191006001.png)
 
 在Spring的核心配置文件进行配置
 ```xml
@@ -47,7 +47,7 @@ http://www.springframework.org/schema/context/spring-context-4.3.xsd http://www.
 ### 方法二
 配置注解驱动,相当于同时使用最新的处理器映射器和处理器适配器,同时提供对json数据响应的支持
 
-![](../images/springmvc/20191006003.png)
+![](../images/2019/10/20191006003.png)
 
 具体代码
 ```xml
@@ -70,11 +70,11 @@ http://www.springframework.org/schema/context/spring-context-4.3.xsd http://www.
 ##  配置视图解析器
 1.  作用
 
-![](../images/springmvc/20191006004.png)
+![](../images/2019/10/20191006004.png)
 
 2.  要实现上述效果,需要如下配置视图解析器
 
-![](../images/springmvc/20191006005.png)
+![](../images/2019/10/20191006005.png)
 
 3.  具体代码
 ```xml
@@ -93,7 +93,7 @@ http://www.springframework.org/schema/context/spring-context-4.3.xsd http://www.
 
 ### DispatcherServlet   -- 前置控制器
 
-![](../images/springmvc/20191005011.png)
+![](../images/2019/10/20191005011.png)
 
 
 ### HandlerMapping接口 -- 处理请求的映射
@@ -102,21 +102,21 @@ http://www.springframework.org/schema/context/spring-context-4.3.xsd http://www.
     -   DefaultAnnotationHandlerMapping  通过注解，把一个URL映射到Controller类上
 
 
-![](../images/springmvc/20191005017.png)
+![](../images/2019/10/20191005017.png)
 
 
 ### HandlerAdapter接口 -- 处理请求的映射
 +   AnnotationMethodHandlerAdapter类，通过注解，把一个URL映射到Controller类的方法上
 
 
-![](../images/springmvc/20191005018.png)
+![](../images/2019/10/20191005018.png)
 
 
 ### Controller接口 -- 控制器
 由于我们使用了@Controller注解，添加了@Controller注解注解的类就可以担任控制器（Action）的职责,
 所以我们并没有用到这个接口。
 
-![](../images/springmvc/20191005015.png)
+![](../images/2019/10/20191005015.png)
 
 
 ### HandlerInterceptor 接口--拦截器
@@ -128,7 +128,7 @@ http://www.springframework.org/schema/context/spring-context-4.3.xsd http://www.
 +   InternalResourceViewResolver类，比上面的类，加入了JSTL的支持
 
 
-![](../images/springmvc/20191005016.png)
+![](../images/2019/10/20191005016.png)
 
 
 
@@ -136,18 +136,18 @@ http://www.springframework.org/schema/context/spring-context-4.3.xsd http://www.
 +   JstlView类
 
 
-![](../images/springmvc/20191005019.png)
+![](../images/2019/10/20191005019.png)
 
 
 ### LocaleResolver接口
 
-![](../images/springmvc/20191005020.png)
+![](../images/2019/10/20191005020.png)
 
 +   HandlerExceptionResolver接口 --异常处理
     -   SimpleMappingExceptionResolver实现类
 
 
-![](../images/springmvc/20191005022.png)
+![](../images/2019/10/20191005022.png)
 
 
 ### ModelAndView类

@@ -9,7 +9,7 @@
 ---
 #   从请求到响应
 
-![](../images/springmvc/20191005007.png)
+![](../images/2019/10/20191005007.png)
 
 1.  访问http://localhost:8080/springhello/hello.action
 2.  web.xml文件配置了拦截规则
@@ -26,7 +26,7 @@
 
 #   画图说明
 
-![](../images/springmvc/20191007002.png)
+![](../images/2019/10/20191007002.png)
 
 
 组件说明在这里

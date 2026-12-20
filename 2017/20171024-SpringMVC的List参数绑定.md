@@ -15,13 +15,13 @@
 ##  本文中的文件结构
 
 
-![](../images/springmvc/20191024003.png)
+![](../images/2019/10/20191024003.png)
 
 
 ##  页面
 这个页面有改动,改动部分如图
 
-![](../images/springmvc/20191024001.png)
+![](../images/2019/10/20191024001.png)
 
 +   index.jsp
 ```html
@@ -184,5 +184,5 @@ public class TestPojoController {
 访问`http://localhost:8080/springhello/index.action`,输入数据提交
 在eclipse控制台中打出如下数据
 
-![](../images/springmvc/20191024002.png)
+![](../images/2019/10/20191024002.png)
 
