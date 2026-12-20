@@ -12,7 +12,7 @@
 +   数据库驱动
 +   Spring的JDBC模板的jar包
 
-![](../images/20190721003.png)
+![](../images/2019/07/20190721003.png)
 
 
 #   入门程序
@@ -118,7 +118,7 @@ org.springframework.jdbc.datasource.DriverManagerDataSource
 ##  DHCP连接池
 1.  jar包
 
-![](../images/20190721005.png)
+![](../images/2019/07/20190721005.png)
 
 2.  applicationContext.xml
 org.apache.commons.dbcp.BasicDataSource
@@ -136,7 +136,7 @@ org.apache.commons.dbcp.BasicDataSource
 ##   c3p0连接池
 1.	jar包
 
-![](../images/20190721006.png)
+![](../images/2019/07/20190721006.png)
 
 2.	applicationContext.xml
 ```xml

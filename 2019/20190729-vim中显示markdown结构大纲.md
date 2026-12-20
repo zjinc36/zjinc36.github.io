@@ -65,7 +65,7 @@ let g:tagbar_type_markdown = {
 
 #   效果图
 
-![](../images/20190729001.png)
+![](../images/2019/07/20190729001.png)
 
 
 #   参考

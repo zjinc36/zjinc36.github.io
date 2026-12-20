@@ -57,7 +57,7 @@ create table cst_linkman (
 
 ####	对应的ER图
 
-![](../images/20190708001.png)
+![](../images/2019/07/20190708001.png)
 
 
 ###	java对象
@@ -480,7 +480,7 @@ public class LinkMan {
 ## 一对多设置了双向关联产生多余的SQL语句
 ###    原因
 
-![](../images/20190708003.png)
+![](../images/2019/07/20190708003.png)
 
 ###    解决
 +   单向维护
@@ -550,7 +550,7 @@ CREATE TABLE sys_user_role (
 
 ###	ER图
 
-![](../images/20190709001.png)
+![](../images/2019/07/20190709001.png)
 
 ### java代码
 ```java
