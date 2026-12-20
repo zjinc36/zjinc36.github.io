@@ -83,6 +83,13 @@
 - [CopilotCli copilot-instructions.md](2026/20261218-CopilotCli-copilot-instructions.md)
 - [CopilotCli MCP](2026/20261218-CopilotCli-MCP.md)
 
+## CSS2
+
+- [《CSS2 笔记整理》](2026/css2/README.md)
+
+## CSS3
+
+- [《CSS3 笔记整理》](2026/css3/README.md)
 
 ## Docker
 
@@ -217,6 +224,14 @@
 - [Hibernate事务管理](2019/20190707-Hibernate事务管理.md)
 - [Hibernate的关系映射](2019/20190708-Hibernate的关系映射.md)
 - [Hibernate的查询方式](2019/20190709-Hibernate的查询方式.md)
+
+## HTML4
+
+- [《HTML4 笔记整理》](2026/html4/README.md)
+
+## HTML5
+
+- [《HTML5 笔记整理》](2026/html5/README.md)
 
 ## IBM MQ
 
@@ -437,7 +452,7 @@
 
 ## LangChain
 
-- [《LangChain 从入门到实战（2026 版）课件中文整理》](2026/langChain-guide-zh/README.md)
+- [《LangChain 从入门到实战（2026 版）笔记整理》](2026/langChain-guide-zh/README.md)
 
 ## Learn Claude Code
 
