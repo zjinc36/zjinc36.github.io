@@ -82,6 +82,7 @@
 - [CopilotCli SKILL](2026/20261218-CopilotCli-SKILL.md)
 - [CopilotCli copilot-instructions.md](2026/20261218-CopilotCli-copilot-instructions.md)
 - [CopilotCli MCP](2026/20261218-CopilotCli-MCP.md)
+- [CopilotCli 沙箱AppArmor修复](2026/20261221-CopilotCli-沙箱AppArmor修复.md)
 
 ## CSS2
 
