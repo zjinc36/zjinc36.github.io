@@ -1,4 +1,4 @@
-# cron scheduler
+# 011_后台任务与结果通知
 
 ## 流程图
 
@@ -67,20 +67,6 @@ flowchart TD
     toolRun -.-|命令执行细节| isBackground
     notifications -.->|后续轮次注入完成通知| messageList
 
-    subgraph cron[012 定时调度]
-        schedule[「schedule_job」校验 cron 表达式并登记] --> jobs[(定时任务表)]
-        jobs --> poll{调度线程：到期且未重复入队？}
-        poll -->|是| cronQueue[(待投递队列)]
-        poll -->|否| waitTick[等待下次检查] --> poll
-        cronQueue --> consume[「consume_cron_queue」取出到期提示]
-        ack[「acknowledge_cron_jobs」确认投递] -->|移除一次性任务，保留周期任务| jobs
-        restore[「restore_cron_jobs」恢复未确认任务] --> cronQueue
-    end
-    toolRun -.-|登记、列出或取消| cron
-    consume -.->|作为用户消息注入| messageList
-    LLM -.->|请求成功| ack
-    LLM -.->|请求失败，结束本次尝试| restore
-
     style userChat stroke:#ff0000, stroke-width:2px
     style processStart stroke:#ff0000, stroke-width:2px
     style finalResult stroke:#00aa00, stroke-width:2px
@@ -93,5 +79,5 @@ flowchart TD
     classDef blueStrokeColor stroke:#0000ff
     classDef navajoWhiteColor stroke:#ffdead
     classDef turquoise2Color stroke:#00e5ee
-    style cron stroke:#00e5ee, stroke-width:2px
+    style background stroke:#00e5ee, stroke-width:2px
 ```

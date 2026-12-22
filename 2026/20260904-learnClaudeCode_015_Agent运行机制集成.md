@@ -1,4 +1,4 @@
-# background tasks
+# 015_Agent运行机制集成
 
 ## 流程图
 
@@ -42,7 +42,7 @@ flowchart TD
     threshold -->|否| finalResult
     consolidate --> finalResult
     LLM -->|否，本轮结束| extractMemories
-    LLM -.->|提示过长，压缩后重试| contextCompact
+    messageList -.->|连续三轮未更新清单| reminder[注入 Todo 提醒] --> contextCompact
 
     subgraph tasks[010 持久任务与依赖]
         createTask[「create_task」记录 blocked_by] --> taskStore[(.tasks/ 任务文件)]
@@ -67,6 +67,66 @@ flowchart TD
     toolRun -.-|命令执行细节| isBackground
     notifications -.->|后续轮次注入完成通知| messageList
 
+    subgraph cron[012 定时调度]
+        schedule[「schedule_job」校验 cron 表达式并登记] --> jobs[(定时任务表)]
+        jobs --> poll{调度线程：到期且未重复入队？}
+        poll -->|是| cronQueue[(待投递队列)]
+        poll -->|否| waitTick[等待下次检查] --> poll
+        cronQueue --> consume[「consume_cron_queue」取出到期提示]
+        ack[「acknowledge_cron_jobs」确认投递] -->|移除一次性任务，保留周期任务| jobs
+        restore[「restore_cron_jobs」恢复未确认任务] --> cronQueue
+    end
+    toolRun -.-|登记、列出或取消| cron
+    consume -.->|作为用户消息注入| messageList
+    LLM -.->|请求成功| ack
+
+    subgraph team[013 持久队友与消息协作]
+        spawn[「spawn_teammate」启动队友线程] --> inbox[读取队友收件箱]
+        inbox --> scan{有可认领的任务？}
+        scan -->|否| idle[等待消息或新任务] --> inbox
+        scan -->|是| claimNext[「claim_next_task」加锁认领]
+        claimNext -->|成功| cwd[绑定任务工作目录，可用独立 worktree]
+        claimNext -->|竞争失败| scan
+        cwd --> teammate[队友在独立消息列表中执行任务]
+        teammate -->|完成后释放绑定| inbox
+        mailbox[(消息总线：通知、计划审批、关闭请求)] -.-> inbox
+        teammate -.->|汇报进度或提交计划| mailbox
+    end
+    toolRun -.-|创建队友| spawn
+    toolRun -.-|发送消息、审批或请求关闭| mailbox
+    claimNext -.- claimTask
+    teammate -.- completeTask
+    mailbox -.->|主 Agent 收件箱| messageList
+
+    subgraph mcp[014 MCP 工具接入]
+        connect[「connect_mcp」连接模拟服务] --> clients[(已连接的客户端)]
+        clients --> pool[「assemble_tool_pool」合并内置工具与带命名空间的 MCP 工具]
+        pool --> handlers[建立工具名到处理函数的映射]
+        handlers --> remote[「call_tool」转发到对应服务]
+    end
+    toolRun -.-|连接服务| connect
+    pool -.->|每轮更新可用工具| LLM
+    toolRun -.-|按工具名分派| handlers
+    remote -.->|外部工具输出| hookPostToolUse
+
+    subgraph recovery[015 集成循环与异常恢复]
+        callError{「call_llm」调用异常}
+        callError -->|首次提示过长| reactive[「reactive_compact」压缩后重试一次]
+        callError -->|无法恢复| abortTurn[记录错误并结束本轮]
+        truncated{输出达到 max_tokens}
+        truncated -->|首次截断| escalate[提高输出上限]
+        truncated -->|再次截断且仍可续写| continuation[保留已有输出并追加续写提示]
+        truncated -->|续写次数耗尽| stopRetry[保留输出，结束本轮]
+    end
+    LLM -.->|调用失败| callError
+    abortTurn --> restore
+    reactive --> messageList
+    LLM -.->|输出截断| truncated
+    escalate --> messageList
+    continuation --> messageList
+    stopRetry --> finalResult
+    abortTurn --> finalResult
+
     style userChat stroke:#ff0000, stroke-width:2px
     style processStart stroke:#ff0000, stroke-width:2px
     style finalResult stroke:#00aa00, stroke-width:2px
@@ -79,5 +139,5 @@ flowchart TD
     classDef blueStrokeColor stroke:#0000ff
     classDef navajoWhiteColor stroke:#ffdead
     classDef turquoise2Color stroke:#00e5ee
-    style background stroke:#00e5ee, stroke-width:2px
+    style recovery stroke:#00e5ee, stroke-width:2px
 ```

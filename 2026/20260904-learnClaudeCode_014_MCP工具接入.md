@@ -1,4 +1,4 @@
-# integrated harness
+# 014_MCP工具接入
 
 ## 流程图
 
@@ -42,7 +42,7 @@ flowchart TD
     threshold -->|否| finalResult
     consolidate --> finalResult
     LLM -->|否，本轮结束| extractMemories
-    messageList -.->|连续三轮未更新清单| reminder[注入 Todo 提醒] --> contextCompact
+    LLM -.->|提示过长，压缩后重试| contextCompact
 
     subgraph tasks[010 持久任务与依赖]
         createTask[「create_task」记录 blocked_by] --> taskStore[(.tasks/ 任务文件)]
@@ -79,6 +79,7 @@ flowchart TD
     toolRun -.-|登记、列出或取消| cron
     consume -.->|作为用户消息注入| messageList
     LLM -.->|请求成功| ack
+    LLM -.->|请求失败，结束本次尝试| restore
 
     subgraph team[013 持久队友与消息协作]
         spawn[「spawn_teammate」启动队友线程] --> inbox[读取队友收件箱]
@@ -109,24 +110,6 @@ flowchart TD
     toolRun -.-|按工具名分派| handlers
     remote -.->|外部工具输出| hookPostToolUse
 
-    subgraph recovery[015 集成循环与异常恢复]
-        callError{「call_llm」调用异常}
-        callError -->|首次提示过长| reactive[「reactive_compact」压缩后重试一次]
-        callError -->|无法恢复| abortTurn[记录错误并结束本轮]
-        truncated{输出达到 max_tokens}
-        truncated -->|首次截断| escalate[提高输出上限]
-        truncated -->|再次截断且仍可续写| continuation[保留已有输出并追加续写提示]
-        truncated -->|续写次数耗尽| stopRetry[保留输出，结束本轮]
-    end
-    LLM -.->|调用失败| callError
-    abortTurn --> restore
-    reactive --> messageList
-    LLM -.->|输出截断| truncated
-    escalate --> messageList
-    continuation --> messageList
-    stopRetry --> finalResult
-    abortTurn --> finalResult
-
     style userChat stroke:#ff0000, stroke-width:2px
     style processStart stroke:#ff0000, stroke-width:2px
     style finalResult stroke:#00aa00, stroke-width:2px
@@ -139,5 +122,5 @@ flowchart TD
     classDef blueStrokeColor stroke:#0000ff
     classDef navajoWhiteColor stroke:#ffdead
     classDef turquoise2Color stroke:#00e5ee
-    style recovery stroke:#00e5ee, stroke-width:2px
+    style mcp stroke:#00e5ee, stroke-width:2px
 ```

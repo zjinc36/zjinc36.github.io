@@ -1,8 +1,8 @@
-# goal loop
+# 016_工作流编排与断点续跑
 
 ## 流程图
 
-> 累积示意：本章示例使用独立的精简循环。前章机制仅作对照，目标判断发生在模型不再请求工具时。
+> 累积示意：保留前章机制，虚线表示细节或异步通知，不代表本章示例逐一执行。
 
 ```mermaid
 flowchart TD
@@ -41,7 +41,7 @@ flowchart TD
     loadMemories -.->|补充系统提示| LLM
     threshold -->|否| finalResult
     consolidate --> finalResult
-    stopHook -.-|前章的轮末记忆处理| extractMemories
+    LLM -->|否，本轮结束| extractMemories
     messageList -.->|连续三轮未更新清单| reminder[注入 Todo 提醒] --> contextCompact
 
     subgraph tasks[010 持久任务与依赖]
@@ -144,26 +144,6 @@ flowchart TD
     toolRun -.-|调用 workflow 工具| launch
     persist -.->|成功或失败结果| hookPostToolUse
 
-    subgraph goal[017 目标驱动的停止判断]
-        setGoal[「/goal 条件」设置目标] --> activeGoal[(当前目标与判断记录)]
-        activeGoal -.-> gate{「evaluate_after_turn」存在活动目标？}
-        gate -->|是| pending{后台仍在运行？}
-        pending -->|否| evaluate{独立评估器：对照目标检查对话证据}
-        evaluate -->|已达成或不可能| clearGoal[记录 achieved 或 failed，清除目标]
-        evaluate -->|证据不足| cap{连续阻止停止的次数超过上限？}
-        cap -->|否| reason[追加目标和缺失证据，要求继续]
-        cap -->|是| retain[保留目标，交还控制权]
-        evaluate -->|评估异常：error| retain
-        pending -->|是：defer| retain
-        gate -->|否：allow| stopHook[触发 Stop 钩子]
-        clearGoal --> stopHook
-        retain --> stopHook
-    end
-    userChat -.-|可选目标指令| setGoal
-    LLM -->|否，准备停止| gate
-    reason --> messageList
-    stopHook --> finalResult
-
     style userChat stroke:#ff0000, stroke-width:2px
     style processStart stroke:#ff0000, stroke-width:2px
     style finalResult stroke:#00aa00, stroke-width:2px
@@ -176,5 +156,5 @@ flowchart TD
     classDef blueStrokeColor stroke:#0000ff
     classDef navajoWhiteColor stroke:#ffdead
     classDef turquoise2Color stroke:#00e5ee
-    style goal stroke:#00e5ee, stroke-width:2px
+    style workflow stroke:#00e5ee, stroke-width:2px
 ```

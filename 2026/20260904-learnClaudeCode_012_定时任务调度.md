@@ -1,4 +1,4 @@
-# mcp plugin
+# 012_定时任务调度
 
 ## 流程图
 
@@ -81,35 +81,6 @@ flowchart TD
     LLM -.->|请求成功| ack
     LLM -.->|请求失败，结束本次尝试| restore
 
-    subgraph team[013 持久队友与消息协作]
-        spawn[「spawn_teammate」启动队友线程] --> inbox[读取队友收件箱]
-        inbox --> scan{有可认领的任务？}
-        scan -->|否| idle[等待消息或新任务] --> inbox
-        scan -->|是| claimNext[「claim_next_task」加锁认领]
-        claimNext -->|成功| cwd[绑定任务工作目录，可用独立 worktree]
-        claimNext -->|竞争失败| scan
-        cwd --> teammate[队友在独立消息列表中执行任务]
-        teammate -->|完成后释放绑定| inbox
-        mailbox[(消息总线：通知、计划审批、关闭请求)] -.-> inbox
-        teammate -.->|汇报进度或提交计划| mailbox
-    end
-    toolRun -.-|创建队友| spawn
-    toolRun -.-|发送消息、审批或请求关闭| mailbox
-    claimNext -.- claimTask
-    teammate -.- completeTask
-    mailbox -.->|主 Agent 收件箱| messageList
-
-    subgraph mcp[014 MCP 工具接入]
-        connect[「connect_mcp」连接模拟服务] --> clients[(已连接的客户端)]
-        clients --> pool[「assemble_tool_pool」合并内置工具与带命名空间的 MCP 工具]
-        pool --> handlers[建立工具名到处理函数的映射]
-        handlers --> remote[「call_tool」转发到对应服务]
-    end
-    toolRun -.-|连接服务| connect
-    pool -.->|每轮更新可用工具| LLM
-    toolRun -.-|按工具名分派| handlers
-    remote -.->|外部工具输出| hookPostToolUse
-
     style userChat stroke:#ff0000, stroke-width:2px
     style processStart stroke:#ff0000, stroke-width:2px
     style finalResult stroke:#00aa00, stroke-width:2px
@@ -122,5 +93,5 @@ flowchart TD
     classDef blueStrokeColor stroke:#0000ff
     classDef navajoWhiteColor stroke:#ffdead
     classDef turquoise2Color stroke:#00e5ee
-    style mcp stroke:#00e5ee, stroke-width:2px
+    style cron stroke:#00e5ee, stroke-width:2px
 ```
