@@ -73,3 +73,16 @@ flowchart TD
     style toolBox stroke:#ffdead, stroke-dasharray: 5 5
     style skills stroke:#00e5ee, stroke-width:2px
 ```
+
+## 原仓库参考
+
+- 章节说明：[s07_skill_loading/README.zh.md](https://github.com/shareAI-lab/learn-claude-code/blob/main/s07_skill_loading/README.zh.md)
+- 示例代码：[s07_skill_loading/code.py](https://github.com/shareAI-lab/learn-claude-code/blob/main/s07_skill_loading/code.py)
+- 原仓库：[shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code)
+
+原仓库 `skills/` 目录提供四个按需加载的 skill：
+
+- [agent-builder](https://github.com/shareAI-lab/learn-claude-code/blob/main/skills/agent-builder/SKILL.md)：设计、构建 Agent
+- [code-review](https://github.com/shareAI-lab/learn-claude-code/blob/main/skills/code-review/SKILL.md)：结构化代码审查
+- [mcp-builder](https://github.com/shareAI-lab/learn-claude-code/blob/main/skills/mcp-builder/SKILL.md)：构建 MCP Server
+- [pdf](https://github.com/shareAI-lab/learn-claude-code/blob/main/skills/pdf/SKILL.md)：处理 PDF 文件

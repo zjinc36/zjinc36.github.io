@@ -70,3 +70,9 @@ flowchart TD
     classDef turquoise2Color stroke:#00e5ee
     style tasks stroke:#00e5ee, stroke-width:2px
 ```
+
+## 原仓库参考
+
+- 章节说明：[s10_task_system/README.zh.md](https://github.com/shareAI-lab/learn-claude-code/blob/main/s10_task_system/README.zh.md)
+- 示例代码：[s10_task_system/code.py](https://github.com/shareAI-lab/learn-claude-code/blob/main/s10_task_system/code.py)
+- 原仓库：[shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code)

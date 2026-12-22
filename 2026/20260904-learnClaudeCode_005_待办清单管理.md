@@ -54,3 +54,9 @@ flowchart TD
     style toolBox stroke:#ffdead, stroke-dasharray: 5 5
     style todos stroke:#00e5ee, stroke-width:2px
 ```
+
+## 原仓库参考
+
+- 章节说明：[s05_todo_write/README.zh.md](https://github.com/shareAI-lab/learn-claude-code/blob/main/s05_todo_write/README.zh.md)
+- 示例代码：[s05_todo_write/code.py](https://github.com/shareAI-lab/learn-claude-code/blob/main/s05_todo_write/code.py)
+- 原仓库：[shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code)

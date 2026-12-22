@@ -69,3 +69,9 @@ flowchart TD
     style toolBox stroke:#ffdead, stroke-dasharray: 5 5
     style subagent stroke:#00e5ee, stroke-width:2px
 ```
+
+## 原仓库参考
+
+- 章节说明：[s06_subagent/README.zh.md](https://github.com/shareAI-lab/learn-claude-code/blob/main/s06_subagent/README.zh.md)
+- 示例代码：[s06_subagent/code.py](https://github.com/shareAI-lab/learn-claude-code/blob/main/s06_subagent/code.py)
+- 原仓库：[shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code)

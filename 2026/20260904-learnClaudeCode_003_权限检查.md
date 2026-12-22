@@ -38,3 +38,9 @@ flowchart TD
     style toolBox stroke:#ffdead, stroke-dasharray: 5 5
     style permission stroke:#00e5ee, stroke-width:2px
 ```
+
+## 原仓库参考
+
+- 章节说明：[s03_permission/README.zh.md](https://github.com/shareAI-lab/learn-claude-code/blob/main/s03_permission/README.zh.md)
+- 示例代码：[s03_permission/code.py](https://github.com/shareAI-lab/learn-claude-code/blob/main/s03_permission/code.py)
+- 原仓库：[shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code)

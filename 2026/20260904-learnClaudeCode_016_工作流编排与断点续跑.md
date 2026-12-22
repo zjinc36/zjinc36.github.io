@@ -158,3 +158,9 @@ flowchart TD
     classDef turquoise2Color stroke:#00e5ee
     style workflow stroke:#00e5ee, stroke-width:2px
 ```
+
+## 原仓库参考
+
+- 章节说明：[s16_workflow_runtime/README.zh.md](https://github.com/shareAI-lab/learn-claude-code/blob/main/s16_workflow_runtime/README.zh.md)
+- 示例代码：[s16_workflow_runtime/code.py](https://github.com/shareAI-lab/learn-claude-code/blob/main/s16_workflow_runtime/code.py)
+- 原仓库：[shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code)

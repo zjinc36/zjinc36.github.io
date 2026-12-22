@@ -21,3 +21,9 @@ flowchart TD
     style messageList stroke:#0000ff
     style LLM stroke:#00e5ee
 ```
+
+## 原仓库参考
+
+- 章节说明：[s01_agent_loop/README.zh.md](https://github.com/shareAI-lab/learn-claude-code/blob/main/s01_agent_loop/README.zh.md)
+- 示例代码：[s01_agent_loop/code.py](https://github.com/shareAI-lab/learn-claude-code/blob/main/s01_agent_loop/code.py)
+- 原仓库：[shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code)

@@ -50,3 +50,9 @@ flowchart TD
     style hookPostToolUse stroke:#00e5ee, stroke-width:2px
     style stopHook stroke:#00e5ee, stroke-width:2px
 ```
+
+## 原仓库参考
+
+- 章节说明：[s04_hooks/README.zh.md](https://github.com/shareAI-lab/learn-claude-code/blob/main/s04_hooks/README.zh.md)
+- 示例代码：[s04_hooks/code.py](https://github.com/shareAI-lab/learn-claude-code/blob/main/s04_hooks/code.py)
+- 原仓库：[shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code)

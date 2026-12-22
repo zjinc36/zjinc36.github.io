@@ -95,3 +95,9 @@ flowchart TD
     classDef turquoise2Color stroke:#00e5ee
     style cron stroke:#00e5ee, stroke-width:2px
 ```
+
+## 原仓库参考
+
+- 章节说明：[s12_cron_scheduler/README.zh.md](https://github.com/shareAI-lab/learn-claude-code/blob/main/s12_cron_scheduler/README.zh.md)
+- 示例代码：[s12_cron_scheduler/code.py](https://github.com/shareAI-lab/learn-claude-code/blob/main/s12_cron_scheduler/code.py)
+- 原仓库：[shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code)

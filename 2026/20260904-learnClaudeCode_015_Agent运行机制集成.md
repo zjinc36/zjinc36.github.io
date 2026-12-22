@@ -141,3 +141,9 @@ flowchart TD
     classDef turquoise2Color stroke:#00e5ee
     style recovery stroke:#00e5ee, stroke-width:2px
 ```
+
+## 原仓库参考
+
+- 章节说明：[s15_integrated_harness/README.zh.md](https://github.com/shareAI-lab/learn-claude-code/blob/main/s15_integrated_harness/README.zh.md)
+- 示例代码：[s15_integrated_harness/code.py](https://github.com/shareAI-lab/learn-claude-code/blob/main/s15_integrated_harness/code.py)
+- 原仓库：[shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code)
