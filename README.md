@@ -466,6 +466,14 @@
 - [007_skill加载](2026/20260904-learnClaudeCode_007_skill加载.md)
 - [008_context_compact](2026/20260904-learnClaudeCode_008_context_compact.md)
 - [009_memory](2026/20260904-learnClaudeCode_009_memory.md)
+- [010_task_system](2026/20260904-learnClaudeCode_010_task_system.md)
+- [011_background_tasks](2026/20260904-learnClaudeCode_011_background_tasks.md)
+- [012_cron_scheduler](2026/20260904-learnClaudeCode_012_cron_scheduler.md)
+- [013_agent_teams](2026/20260904-learnClaudeCode_013_agent_teams.md)
+- [014_mcp_plugin](2026/20260904-learnClaudeCode_014_mcp_plugin.md)
+- [015_integrated_harness](2026/20260904-learnClaudeCode_015_integrated_harness.md)
+- [016_workflow_runtime](2026/20260904-learnClaudeCode_016_workflow_runtime.md)
+- [017_goal_loop](2026/20260904-learnClaudeCode_017_goal_loop.md)
 
 ## Lombok
 
