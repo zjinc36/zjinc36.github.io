@@ -25,8 +25,8 @@
   },
   "experimental": true,
   "sandbox": {
-    "enabled": false,
-    "sandboxMcpServers": true,
+    "enabled": true,
+    "sandboxMcpServers": false,
     "sandboxLspServers": true,
     "allowBypass": true,
     "auth": { "git": true, "gh": true },
@@ -41,7 +41,7 @@
       },
       "network": {
         "allowOutbound": true,
-        "allowLocalNetwork": false
+        "allowLocalNetwork": true
       },
       "seatbelt": { "keychainAccess": false }
     }
@@ -55,7 +55,7 @@
 - `model`：默认模型，`auto`。
 - `extraKnownMarketplaces`：已注册的插件市场，插件从这些市场安装。
 - `enabledPlugins`：启用/禁用插件。
-- `sandbox`：沙箱开关与策略，当前未启用（`enabled: false`），允许出网、不允许本地网络。
+- `sandbox`：沙箱开关与策略。已启用（`enabled: true`），允许出网与本地网络；`sandboxMcpServers: false` 让本地 MCP 服务器不受沙箱限制，避免命令找不到而启动失败（见 [CopilotCli MCP](20261218-CopilotCli-MCP.md)）。
 
 ## 2. config.json（自动管理）
 

@@ -111,9 +111,47 @@ copilot mcp list        # 列出用户 MCP 与内置 MCP
 
 内置 MCP：`computer-use`（默认禁用）、`github-mcp-server`。
 
+## 5. 沙箱导致 MCP 启动失败
+
+### 5.1 问题现象
+
+日志（`~/.copilot/logs/process-*.log`）出现 MCP 连接失败：
+
+```
+MCP server connection failed {"server_name":"mcp-atlassian","stderr_detail":"sh: 1: mcp-atlassian: not found"}
+MCP server connection failed {"server_name":"context7","stderr_detail":"sh: 1: npx: not found"}
+MCP server connection failed {"server_name":"chrome-devtools","stderr_detail":"sh: 1: npx: not found"}
+MCP server connection failed {"server_name":"mcp-grafana-cn","raw_error":"JSON-RPC error: -32603: duplicate \"initialize\" received"}
+```
+
+### 5.2 根因
+
+`~/.copilot/settings.json` 中 `sandbox.enabled` 与 `sandbox.sandboxMcpServers` 同时为 `true` 时，本地 stdio MCP 服务器也会在沙箱内运行。沙箱文件系统白名单不包含以下目录，导致命令找不到：
+
+- `mcp-atlassian`：符号链接到 `~/.local/share/uv/tools/mcp-atlassian/bin/mcp-atlassian`，沙箱内不可见；
+- `npx`：位于 `/opt/nodejs/bin/npx`，其指向的 `/opt/nodejs/lib/node_modules/npm/**` 不可见；
+- `mcp-grafana-cn`：`uvx` 可执行但沙箱内启动异常（`duplicate "initialize" received`）。
+
+### 5.3 修复
+
+将 `sandboxMcpServers` 设为 `false`（`sandbox.enabled` 保持不变），MCP 服务器不再受沙箱限制：
+
+```json
+"sandbox": {
+  "enabled": true,
+  "sandboxMcpServers": false,
+  "sandboxLspServers": true
+}
+```
+
+修改后重启 Copilot CLI 会话，用 `/mcp` 或日志确认 MCP 已连接。
+
+**注意**：`sandboxMcpServers` 是全局开关，无按服务器粒度配置；`allowDevToolAccess` 仅放行 PATH 上的工具目录，不覆盖 `npx`/`uvx` 依赖的模块目录。
+
 ----
 
 # 关联
 
 - [CopilotCli 全局配置](20261218-CopilotCli-全局配置.md)
+- [CopilotCli 沙箱AppArmor修复](20261221-CopilotCli-沙箱AppArmor修复.md)
 - [Ubuntu加密MCP配置中的密钥](20261215-Ubuntu加密MCP配置中的密钥.md)
