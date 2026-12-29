@@ -560,6 +560,10 @@
 
 - [RestTemplate通过InputStreamResource上传文件](2021/20210716-RestTemplate通过InputStreamResource上传文件.md)
 
+## Rust
+
+- [《The Rust Programming Language（中文翻译）》](2026/the-rust-programming-language/README.md)
+
 ## Redis
 
 - [Redis_缓存穿透缓存击穿和缓存雪崩](2022/20220307-Redis_缓存穿透缓存击穿和缓存雪崩.md)
